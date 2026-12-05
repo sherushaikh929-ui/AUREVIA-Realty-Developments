@@ -77,6 +77,15 @@ export interface NearbyLandmark {
   yPercent: number;
 }
 
+export interface ServiceFacilityGroup {
+  category:
+    | 'Swimming Pool & Aquatics'
+    | 'Gym, Fitness & Wellness'
+    | 'Concierge & Hospitality'
+    | 'Security & Residence Inclusions';
+  items: string[];
+}
+
 export interface Project {
   id: string;
   slug: string;
@@ -107,6 +116,8 @@ export interface Project {
   longitude: number;
   featured: boolean;
   highlights: string[];
+  priceInclusions?: string[];
+  servicesAndFacilities?: ServiceFacilityGroup[];
   configurations: ProjectConfiguration[];
   amenities: ProjectAmenity[];
   images: ProjectImage[];

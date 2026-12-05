@@ -4,16 +4,20 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowLeft,
   Calendar,
+  Check,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Download,
+  Dumbbell,
   Film,
   Layers,
   MapPin,
   Play,
   ShieldAlert,
+  ShieldCheck,
   Sparkles,
+  Waves,
   X,
 } from 'lucide-react';
 import { dataService } from '../services/dataService';
@@ -445,11 +449,17 @@ export function ProjectDetailPage() {
         </section>
       )}
 
-      {/* 8. AMENITIES */}
-      <section className="border-t border-[#F5F1E8]/10 bg-[#14171D] py-20">
+      {/* 8. AMENITIES, SERVICES, FACILITIES & WHAT IS INCLUDED IN PRICE */}
+      <section className="border-t border-[#F5F1E8]/10 bg-[#14171D] py-20 lg:py-24">
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
           <SectionEyebrow label="Curated Lifestyle" />
-          <h2 className="mt-3 font-serif text-4xl text-[#F5F1E8]">Amenities &amp; Private Clubs</h2>
+          <h2 className="mt-3 font-serif text-4xl text-[#F5F1E8]">
+            Amenities, Services &amp; Facilities
+          </h2>
+          <p className="mt-3 max-w-2xl text-sm text-[#A5A5A5]">
+            Complete breakdown of swimming pools, private fitness gyms, spa sanctuaries, concierge
+            hospitality, and residence specifications included with ownership.
+          </p>
 
           <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {project.amenities.map((am) => (
@@ -462,6 +472,78 @@ export function ProjectDetailPage() {
               </div>
             ))}
           </div>
+
+          {/* Categorized Services & Facilities (Pool, Gym, Concierge, Security) */}
+          {project.servicesAndFacilities && project.servicesAndFacilities.length > 0 && (
+            <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+              {project.servicesAndFacilities.map((group) => {
+                const Icon =
+                  group.category === 'Swimming Pool & Aquatics'
+                    ? Waves
+                    : group.category === 'Gym, Fitness & Wellness'
+                      ? Dumbbell
+                      : group.category === 'Concierge & Hospitality'
+                        ? Sparkles
+                        : ShieldCheck;
+                return (
+                  <div
+                    key={group.category}
+                    className="border border-[#C8A96E]/25 bg-[#101216] p-7"
+                  >
+                    <div className="flex items-center gap-3">
+                      <Icon className="h-5 w-5 text-[#C8A96E]" strokeWidth={1.5} />
+                      <h3 className="font-serif text-2xl text-[#F5F1E8]">{group.category}</h3>
+                    </div>
+                    <ul className="mt-5 space-y-3">
+                      {group.items.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-3 text-sm text-[#F5F1E8]/85"
+                        >
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#C8A96E]" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          {/* What Is Included in This Price */}
+          {project.priceInclusions && project.priceInclusions.length > 0 && (
+            <div className="mt-12 border border-[#C8A96E]/35 bg-[#101216] p-8 sm:p-10">
+              <div className="flex flex-col justify-between gap-4 border-b border-[#F5F1E8]/10 pb-6 md:flex-row md:items-end">
+                <div>
+                  <span className="text-[10px] uppercase tracking-[0.26em] text-[#C8A96E]">
+                    Value &amp; Specification Transparency
+                  </span>
+                  <h3 className="mt-2 font-serif text-3xl text-[#F5F1E8]">
+                    What You Get In This Price ({project.priceDisplay})
+                  </h3>
+                </div>
+                <Link
+                  to={`/tools?price=${project.startingPriceInr}&city=${project.city}`}
+                  className="text-xs uppercase tracking-[0.2em] text-[#C8A96E] hover:underline"
+                >
+                  Calculate Stamp Duty &amp; Total Cost →
+                </Link>
+              </div>
+
+              <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                {project.priceInclusions.map((inc) => (
+                  <div
+                    key={inc}
+                    className="flex items-start gap-3 border border-[#F5F1E8]/10 bg-[#191D24]/60 p-4 text-sm text-[#F5F1E8]/90"
+                  >
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#C8A96E]" />
+                    <span>{inc}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
 

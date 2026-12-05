@@ -20,7 +20,7 @@ import type {
 } from '../types';
 
 const KEYS = {
-  projects: 'aurevia_db_projects_v1',
+  projects: 'aurevia_db_projects_v2',
   stats: 'aurevia_db_stats_v1',
   enquiries: 'aurevia_db_enquiries_v1',
   reps: 'aurevia_db_reps_v1',

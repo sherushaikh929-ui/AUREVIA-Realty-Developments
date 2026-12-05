@@ -96,6 +96,52 @@ export const INITIAL_PROJECTS: Project[] = [
       '55th-floor cantilevered infinity edge sky-pool overlooking Worli Bay',
       'IGBC Platinum pre-certified envelope with rainwater harvesting & solar facade glazing (Illustrative)',
     ],
+    priceInclusions: [
+      '3 Dedicated Covered Parking Bays with 22 kW EV Fast-Charging',
+      'Private Biometric High-Speed Elevator Access into Foyer',
+      'Honed Italian Travertine Flooring & Smoked Walnut Wardrobes',
+      'Bespoke Modular Show & Wet Kitchens with Integrated Appliances',
+      'VRV Multi-Zone Climate Control & Smart Scene Lighting Automation',
+      '5-Year Sky Club Membership & 10-Year Structural Warranty',
+    ],
+    servicesAndFacilities: [
+      {
+        category: 'Swimming Pool & Aquatics',
+        items: [
+          '25m Heated Infinity Edge Sky Pool (Level 55)',
+          'Indoor Temperature-Controlled Lap Pool (28°C)',
+          'Private Poolside Lounger Cabanas & Hydro-Jet Deck',
+          'Dedicated Children’s Shallow Splash Lagoon',
+        ],
+      },
+      {
+        category: 'Gym, Fitness & Wellness',
+        items: [
+          '6,800 sq. ft. Ocean-View Strength & Cardio Gym',
+          'Reformer Pilates, Aerial Yoga & Functional Studio',
+          'Cedar Wood Sauna, Steam Chamber & Cold Plunge Spa',
+          'Private Personal Training & Physiotherapy Suites',
+        ],
+      },
+      {
+        category: 'Concierge & Hospitality',
+        items: [
+          '24/7 White-Glove Valet, Bellman & Estate Concierge',
+          'Rooftop Members’ Sky Lounge & Private Chef Dining Room',
+          'Acoustically Engineered Private Residents’ Screening Lounge',
+          'Housekeeping, Pet Care & Chauffeur Waiting Lounge',
+        ],
+      },
+      {
+        category: 'Security & Residence Inclusions',
+        items: [
+          '5-Tier Biometric & ANPR License-Plate Access Control',
+          '42 dB Triple-Laminated Acoustic Curtain Wall Glazing',
+          'MERV-14 Hospital-Grade Centralized Air Purification',
+          '100% Automatic DG Power Backup for Entire Residence',
+        ],
+      },
+    ],
     configurations: [
       {
         id: 'cfg-cel-1',
@@ -178,6 +224,18 @@ export const INITIAL_PROJECTS: Project[] = [
         imageUrl: '/images/marble-lobby.jpg',
         caption: 'Grand Arrival Pavilion in bookmatched ivory travertine',
         category: 'Arrival',
+      },
+      {
+        id: 'img-cel-5',
+        imageUrl: '/images/spa-sauna.jpg',
+        caption: 'Thermal basalt vitality plunge pool and glass cedar sauna sanctuary',
+        category: 'Amenities',
+      },
+      {
+        id: 'img-cel-6',
+        imageUrl: '/images/rooftop-lounge.jpg',
+        caption: 'Level 55 sunset members’ sky lounge with stone firepit seating',
+        category: 'Amenities',
       },
     ],
     constructionUpdates: [
@@ -269,6 +327,49 @@ export const INITIAL_PROJECTS: Project[] = [
       'Private double-height garden decks with automated misting pergolas',
       '100% greywater recycling and native canopy preservation program',
     ],
+    priceInclusions: [
+      '2 Basement Parking Bays with Dedicated EV Wallbox',
+      'Private Landscaped Courtyard Deck & Automated Misting Pergola',
+      'Hand-Honed Sandstone Verandah & Teak Acoustic Doors',
+      'Custom Culinary Cabinetry & Integrated Appliances',
+      'Solar Water Heating + Rainwater Recharge Grid Connection',
+      'Lifetime Botanical Club & Wellness Sanctuary Access',
+    ],
+    servicesAndFacilities: [
+      {
+        category: 'Swimming Pool & Aquatics',
+        items: [
+          '30m Outdoor Ozone-Treated Courtyard Lap Pool',
+          'Heated Basalt Vitality Plunge & Hydrotherapy Court',
+          'Shaded Timber Poolside Reading Pavilions',
+        ],
+      },
+      {
+        category: 'Gym, Fitness & Wellness',
+        items: [
+          'Garden-Facing Technogym Strength & Endurance Studio',
+          'Open-Air Ayurvedic Forest Yoga & Meditation Pavilion',
+          'Cedar Sauna, Herbal Steam & Holistic Therapy Suites',
+          '1.2 km Canopy-Shaded Jogging & Walking Trail',
+        ],
+      },
+      {
+        category: 'Concierge & Hospitality',
+        items: [
+          'Estate Concierge & Zero-Traffic Buggy Escort',
+          'Private Botanical Conservatory & Chef’s Table Dining',
+          'Residents’ Library Lounge & Acoustic Work Pods',
+        ],
+      },
+      {
+        category: 'Security & Residence Inclusions',
+        items: [
+          '24/7 Perimeter Thermal CCTV & Boom-Barrier Access',
+          'Zero-Surface-Traffic Subterranean Arrival Drop-Off',
+          '100% Backup Power & Smart Energy Telemetry',
+        ],
+      },
+    ],
     configurations: [
       {
         id: 'cfg-ver-1',
@@ -329,6 +430,18 @@ export const INITIAL_PROJECTS: Project[] = [
         imageUrl: '/images/marble-lobby.jpg',
         caption: 'Pavilion arrival lounge with warm indirect lighting',
         category: 'Arrival',
+      },
+      {
+        id: 'img-ver-4',
+        imageUrl: '/images/spa-sauna.jpg',
+        caption: 'Holistic stone spa and cedar sauna retreat',
+        category: 'Amenities',
+      },
+      {
+        id: 'img-ver-5',
+        imageUrl: '/images/detail-water-pavilion.jpg',
+        caption: 'Stepped floating basalt stone courtyard walkway',
+        category: 'Exterior',
       },
     ],
     constructionUpdates: [
@@ -395,6 +508,47 @@ export const INITIAL_PROJECTS: Project[] = [
       'Private temperature-regulated art gallery & cellar vault per home',
       'Structural steel-composite core engineered for superior acoustic isolation',
     ],
+    priceInclusions: [
+      '4 Covered Basement Parking Bays with Dual EV Fast Chargers',
+      'Private Temperature-Controlled Wine & Art Vault Room',
+      'Dual Biometric Passenger & Separate Service Elevators',
+      'Italian Travertine & Smoked Oak Interior Specification Package',
+      'Home Automation, Motorized Draperies & Acoustic Glazing',
+      'Priority Access to Level 40 Observatory Members’ Club',
+    ],
+    servicesAndFacilities: [
+      {
+        category: 'Swimming Pool & Aquatics',
+        items: [
+          'Level 40 Observatory Heated Infinity Swimming Pool',
+          'Private Plunge Jacuzzi & Horizon Sunset Deck',
+        ],
+      },
+      {
+        category: 'Gym, Fitness & Wellness',
+        items: [
+          'Private Boutique Gym with Sea-Facing Cardio Decks',
+          'Reformer Pilates Studio & Infrared Recovery Lounge',
+          'Private Basalt Spa Suite with Sauna & Ice Plunge',
+        ],
+      },
+      {
+        category: 'Concierge & Hospitality',
+        items: [
+          '24/7 Butler-Trained Estate Desk & Valet Arrival',
+          'Rooftop Sunset Cocktail Bar & Sommelier Conservatory',
+          'Executive Boardroom & Private Tasting Salon',
+        ],
+      },
+      {
+        category: 'Security & Residence Inclusions',
+        items: [
+          'Single-Residence-Per-Floor Biometric Lift Lockout',
+          'Dedicated Service Core for Staff & Deliveries',
+          '100% Redundant Power & MERV-14 Fresh Air System',
+        ],
+      },
+    ],
     configurations: [
       {
         id: 'cfg-sov-1',
@@ -454,6 +608,18 @@ export const INITIAL_PROJECTS: Project[] = [
         id: 'img-sov-3',
         imageUrl: '/images/material-studio.jpg',
         caption: 'Bespoke Italian limestone and brushed bronze specification suite',
+        category: 'Interiors',
+      },
+      {
+        id: 'img-sov-4',
+        imageUrl: '/images/rooftop-lounge.jpg',
+        caption: 'Level 40 Members’ Rooftop Sky Lounge & Sunset Terrace',
+        category: 'Amenities',
+      },
+      {
+        id: 'img-sov-5',
+        imageUrl: '/images/detail-skyline-terrace.jpg',
+        caption: 'Panoramic floor-to-ceiling dusk glazing from the Sky Salon',
         category: 'Interiors',
       },
     ],
@@ -536,6 +702,46 @@ export const INITIAL_PROJECTS: Project[] = [
       'MERV-14 hospital-grade air filtration & automated daylight harvesting',
       'Private helipad readiness & VIP executive underground arrival drop-off',
     ],
+    priceInclusions: [
+      'Dedicated Executive Basement Parking Bays (1:600 sq. ft. ratio) + EV Grid',
+      'Warm-Shell Grade-A Plate with Raised Acoustic Access Flooring',
+      'Chilled-Water HVAC & MERV-14 Fresh Air Distribution',
+      'Destination-Dispatch High-Speed Smart Elevator Integration',
+      'Access to 240-Seat Townhall Auditorium & Executive Sky Lounge',
+    ],
+    servicesAndFacilities: [
+      {
+        category: 'Swimming Pool & Aquatics',
+        items: [
+          'Executive Athletic Club 20m Heated Indoor Lap Pool',
+          'Recovery Hydro-Spa & Steam Lockers for C-Suite Members',
+        ],
+      },
+      {
+        category: 'Gym, Fitness & Wellness',
+        items: [
+          '8,500 sq. ft. Corporate Athletic & Performance Gym',
+          'Executive Stretching, Ergonomic Mobility & Yoga Studio',
+          'On-Site Wellness Clinic & Oxygen Recovery Pods',
+        ],
+      },
+      {
+        category: 'Concierge & Hospitality',
+        items: [
+          '80-Foot Travertine Atrium & Diplomatic Reception Desk',
+          'Rooftop Executive Dining Club & Sunset Terrace Lounge',
+          '240-Seat Global Broadcast Auditorium & Boardrooms',
+        ],
+      },
+      {
+        category: 'Security & Residence Inclusions',
+        items: [
+          'Biometric Turnstiles, Baggage Scanners & VIP Drop-Off',
+          '100% N+1 Redundant Power & Dual Telecom Fiber Risers',
+          'LEED Platinum Target Smart Energy Telemetry',
+        ],
+      },
+    ],
     configurations: [
       {
         id: 'cfg-mon-1',
@@ -589,6 +795,18 @@ export const INITIAL_PROJECTS: Project[] = [
         id: 'img-mon-2',
         imageUrl: '/images/marble-lobby.jpg',
         caption: 'Executive arrival hall with acoustic stone paneling',
+        category: 'Arrival',
+      },
+      {
+        id: 'img-mon-3',
+        imageUrl: '/images/rooftop-lounge.jpg',
+        caption: 'Executive rooftop dining terrace and client lounge',
+        category: 'Amenities',
+      },
+      {
+        id: 'img-mon-4',
+        imageUrl: '/images/detail-travertine-desk.jpg',
+        caption: 'Sculptural travertine concierge desk in the main atrium',
         category: 'Arrival',
       },
     ],
@@ -665,6 +883,46 @@ export const INITIAL_PROJECTS: Project[] = [
       'Private yacht jetty access & waterside arrival pavilion (Proposed)',
       'Priority allocation access for early interest registrants',
     ],
+    priceInclusions: [
+      '2 Covered Parking Bays with Marine-Grade EV Charging Readiness',
+      'Double-Glazed Coastal Storm-Rated Hurricane Balcony Sliders',
+      'Honed Natural Stone Flooring & Moisture-Resistant Teak Millwork',
+      'Priority Membership to the 32nd-Floor Sky-Bridge Club',
+      'Smart Home Climate, Lighting & Security Control Suite',
+    ],
+    servicesAndFacilities: [
+      {
+        category: 'Swimming Pool & Aquatics',
+        items: [
+          '32nd-Level Sky-Bridge Suspended Infinity Swimming Pool',
+          'Waterfront Lagoon Deck & Kids’ Aqua Zone',
+        ],
+      },
+      {
+        category: 'Gym, Fitness & Wellness',
+        items: [
+          'Backwater-Facing Sky Gymnasium & Rowing Studio',
+          'Ayurvedic Thermal Spa, Cedar Sauna & Steam Pavilion',
+          'Sunset Waterfront Yoga Lawn',
+        ],
+      },
+      {
+        category: 'Concierge & Hospitality',
+        items: [
+          'Private Marina Jetty Concierge & Yacht Charter Desk',
+          'Sky-Bridge Sunset Lounge & Private Dining Deck',
+          'Guest Suites for Visiting Family & Guests',
+        ],
+      },
+      {
+        category: 'Security & Residence Inclusions',
+        items: [
+          '24/7 Waterfront Security, Biometric Lifts & CCTV',
+          'Salt-Mist Resistant Anodized Bronze Louvers',
+          '100% Power Backup & Rainwater Recycling',
+        ],
+      },
+    ],
     configurations: [
       {
         id: 'cfg-hor-1',
@@ -712,6 +970,18 @@ export const INITIAL_PROJECTS: Project[] = [
         id: 'img-hor-2',
         imageUrl: '/images/sky-infinity-pool.jpg',
         caption: 'Infinity horizon deck concept',
+        category: 'Amenities',
+      },
+      {
+        id: 'img-hor-3',
+        imageUrl: '/images/detail-pool-cabana.jpg',
+        caption: 'Twilight poolside lounge deck on the suspended bridge',
+        category: 'Amenities',
+      },
+      {
+        id: 'img-hor-4',
+        imageUrl: '/images/rooftop-lounge.jpg',
+        caption: 'Sky-bridge sunset dining and firepit terrace',
         category: 'Amenities',
       },
     ],
@@ -778,6 +1048,43 @@ export const INITIAL_PROJECTS: Project[] = [
       'Granite ridge preservation integrated into lower arrival galleries',
       'Invitation-only priority preview registration now open',
     ],
+    priceInclusions: [
+      '4 Dedicated Underground Garage Bays with EV Chargers',
+      'Private Heated Terrace Plunge Pool Included Per Residence',
+      'Curated Travertine, Smoked Oak & Architectural Bronze Package',
+      'Dedicated Private Lift Foyer & Staff Service Access',
+      'Gallery-Grade Track Lighting & Acoustic Wall Insulation',
+    ],
+    servicesAndFacilities: [
+      {
+        category: 'Swimming Pool & Aquatics',
+        items: [
+          'Private Cantilevered Terrace Plunge Pool per Sky Mansion',
+          '25m Clubhouse Heated Stone Lap Pool',
+        ],
+      },
+      {
+        category: 'Gym, Fitness & Wellness',
+        items: [
+          'Private Strength, Pilates & Conditioning Atelier Gym',
+          'Granite Ridge Thermal Bath, Cedar Sauna & Steam Sanctuary',
+        ],
+      },
+      {
+        category: 'Concierge & Hospitality',
+        items: [
+          'Private Art Exhibition Corridor & Sculpture Garden',
+          '24/7 Estate Concierge, Valet & Private Dining Salon',
+        ],
+      },
+      {
+        category: 'Security & Residence Inclusions',
+        items: [
+          'Biometric Residence Access & 24/7 Estate Security',
+          'Acoustic Triple Glazing & MERV-14 Air Filtration',
+        ],
+      },
+    ],
     configurations: [
       {
         id: 'cfg-ate-1',
@@ -816,6 +1123,18 @@ export const INITIAL_PROJECTS: Project[] = [
         imageUrl: '/images/courtyard-estate.jpg',
         caption: 'Stepped stone garden court inspiration',
         category: 'Exterior',
+      },
+      {
+        id: 'img-ate-3',
+        imageUrl: '/images/spa-sauna.jpg',
+        caption: 'Granite ridge basalt thermal spa and cedar sauna concept',
+        category: 'Amenities',
+      },
+      {
+        id: 'img-ate-4',
+        imageUrl: '/images/penthouse-living.jpg',
+        caption: 'Double-height gallery living volume concept',
+        category: 'Interiors',
       },
     ],
     constructionUpdates: [

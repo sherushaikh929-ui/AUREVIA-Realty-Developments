@@ -98,6 +98,19 @@ export function ProjectCard({
             {project.tagline}
           </p>
 
+          {project.servicesAndFacilities && project.servicesAndFacilities.length > 0 && (
+            <div className="mt-4 flex flex-wrap gap-1.5">
+              {project.servicesAndFacilities.slice(0, 3).map((grp) => (
+                <span
+                  key={grp.category}
+                  className="border border-[#F5F1E8]/12 bg-[#101216]/70 px-2 py-0.5 text-[10px] text-[#A5A5A5]"
+                >
+                  {grp.category.split(' & ')[0]}
+                </span>
+              ))}
+            </div>
+          )}
+
           {project.status === 'ongoing' && (
             <div className="mt-4">
               <div className="flex items-center justify-between text-[11px] text-[#A5A5A5]">
