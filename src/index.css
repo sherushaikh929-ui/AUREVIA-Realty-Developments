@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --color-midnight: #101216;
+  --color-charcoal: #191D24;
+  --color-champagne: #C8A96E;
+  --color-champagne-light: #DEC493;
+  --color-ivory: #F5F1E8;
+  --color-muted-grey: #A5A5A5;
+  --color-pure-white: #FFFFFF;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #101216;
+    color: #F5F1E8;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #101216;
+    color: #F5F1E8;
+  }
+
+  h1, h2, h3, h4, .font-editorial {
+    font-family: var(--font-serif);
+    letter-spacing: -0.015em;
+  }
+}
+
+/* Custom architectural scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #101216;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2A303C;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C8A96E;
+}
+
+/* Editorial hairlines */
+.hairline-gold {
+  border-color: rgba(200, 169, 110, 0.24);
+}
+
+.hairline-subtle {
+  border-color: rgba(245, 241, 232, 0.09);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

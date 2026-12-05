@@ -1,0 +1,704 @@
+import {
+  INITIAL_ENQUIRIES,
+  INITIAL_PROJECTS,
+  INITIAL_SALES_REPS,
+  INITIAL_SITE_VISITS,
+  INITIAL_STATISTICS,
+  INITIAL_TESTIMONIALS,
+} from '../data/seedData';
+import { isSupabaseConfigured, supabase } from '../lib/supabase';
+import type {
+  ConstructionUpdate,
+  Enquiry,
+  LeadActivity,
+  LeadStatus,
+  Project,
+  SalesRepresentative,
+  SiteStatistic,
+  SiteVisit,
+  Testimonial,
+} from '../types';
+
+const KEYS = {
+  projects: 'aurevia_db_projects_v1',
+  stats: 'aurevia_db_stats_v1',
+  enquiries: 'aurevia_db_enquiries_v1',
+  reps: 'aurevia_db_reps_v1',
+  testimonials: 'aurevia_db_testimonials_v1',
+  siteVisits: 'aurevia_db_site_visits_v1',
+  adminSession: 'aurevia_admin_session_v1',
+};
+
+function readLocal<T>(key: string, fallback: T): T {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) {
+      localStorage.setItem(key, JSON.stringify(fallback));
+      return fallback;
+    }
+    return JSON.parse(raw) as T;
+  } catch {
+    return fallback;
+  }
+}
+
+function writeLocal<T>(key: string, value: T): void {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Handle storage limits gracefully
+  }
+}
+
+export interface AdminSession {
+  email: string;
+  name: string;
+  role: 'admin' | 'sales_rep';
+  mode: 'supabase' | 'demo-local';
+}
+
+export const dataService = {
+  getBackendMode(): 'supabase' | 'demo-local' {
+    return isSupabaseConfigured ? 'supabase' : 'demo-local';
+  },
+
+  // --- PUBLIC PORTFOLIO READS ---
+  async getProjects(): Promise<Project[]> {
+    if (supabase) {
+      const { data, error } = await supabase
+        .from('projects')
+        .select('*, project_configurations(*), project_amenities(*), project_images(*), construction_updates(*)')
+        .order('featured', { ascending: false });
+      if (!error && data && data.length > 0) {
+        return data.map((row) => ({
+          id: row.id,
+          slug: row.slug,
+          name: row.name,
+          subtitle: row.subtitle,
+          location: row.location,
+          city: row.city,
+          status: row.status,
+          propertyType: row.property_type,
+          tagline: row.tagline,
+          description: row.description,
+          completionYear: row.completion_year ?? undefined,
+          numBuildings: row.num_buildings ?? 1,
+          numUnits: row.num_units ?? 1,
+          constructionProgress: row.construction_progress ?? 0,
+          currentStage: row.current_stage ?? '',
+          expectedPossession: row.expected_possession ?? undefined,
+          expectedLaunch: row.expected_launch ?? undefined,
+          startingPriceInr: Number(row.starting_price_inr ?? 0),
+          priceDisplay: row.price_display,
+          carpetAreaRange: row.carpet_area_range,
+          reraNumber: row.rera_number,
+          heroImage: row.hero_image,
+          videoLabel: row.video_url || `${row.name} Architectural Film`,
+          brochureTitle: row.brochure_url || `${row.name} — Dossier`,
+          latitude: row.latitude ?? 19.01,
+          longitude: row.longitude ?? 72.82,
+          featured: Boolean(row.featured),
+          highlights: Array.isArray(row.highlights) ? row.highlights : [],
+          nearbyLandmarks: Array.isArray(row.nearby_landmarks) ? row.nearby_landmarks : [],
+          floorPlans: Array.isArray(row.floor_plans) ? row.floor_plans : [],
+          configurations: (row.project_configurations || []).map((c: Record<string, unknown>) => ({
+            id: String(c.id),
+            name: String(c.name),
+            carpetAreaSqft: Number(c.carpet_area_sqft),
+            superBuiltUpSqft: Number(c.super_built_up_sqft || c.carpet_area_sqft),
+            startingPriceInr: Number(c.starting_price_inr),
+            priceDisplay: String(c.price_display),
+            facing: String(c.facing || 'Panoramic'),
+            availability: (c.availability as Project['configurations'][0]['availability']) || 'Available',
+          })),
+          amenities: (row.project_amenities || []).map((a: Record<string, unknown>) => ({
+            id: String(a.id),
+            category: (a.category as Project['amenities'][0]['category']) || 'Architecture',
+            title: String(a.title),
+            description: String(a.description || ''),
+          })),
+          images: (row.project_images || []).map((img: Record<string, unknown>) => ({
+            id: String(img.id),
+            imageUrl: String(img.image_url),
+            caption: String(img.caption || ''),
+            category: (img.category as Project['images'][0]['category']) || 'Exterior',
+          })),
+          constructionUpdates: (row.construction_updates || []).map((u: Record<string, unknown>) => ({
+            id: String(u.id),
+            milestoneTitle: String(u.milestone_title),
+            updateDate: String(u.update_date),
+            progressPercent: Number(u.progress_percent),
+            summary: String(u.summary || ''),
+            imageUrl: u.image_url ? String(u.image_url) : undefined,
+          })),
+        }));
+      }
+    }
+    return readLocal<Project[]>(KEYS.projects, INITIAL_PROJECTS);
+  },
+
+  async getProjectBySlug(slug: string): Promise<Project | undefined> {
+    const projects = await this.getProjects();
+    return projects.find((p) => p.slug === slug);
+  },
+
+  async getStatistics(): Promise<SiteStatistic[]> {
+    if (supabase) {
+      const { data, error } = await supabase.from('site_statistics').select('*').order('sort_order');
+      if (!error && data && data.length > 0) {
+        return data.map((s) => ({
+          id: s.id,
+          label: s.label,
+          sublabel: 'Portfolio figure',
+          value: Number(s.value),
+          decimals: s.decimals,
+          prefix: s.prefix,
+          suffix: s.suffix,
+          sortOrder: s.sort_order,
+        }));
+      }
+    }
+    return readLocal<SiteStatistic[]>(KEYS.stats, INITIAL_STATISTICS);
+  },
+
+  async updateStatistics(stats: SiteStatistic[]): Promise<SiteStatistic[]> {
+    if (supabase) {
+      await supabase.from('site_statistics').upsert(
+        stats.map((s) => ({
+          id: s.id,
+          label: s.label,
+          value: s.value,
+          decimals: s.decimals,
+          prefix: s.prefix,
+          suffix: s.suffix,
+          sort_order: s.sortOrder,
+        })),
+      );
+    }
+    writeLocal(KEYS.stats, stats);
+    return stats;
+  },
+
+  async getTestimonials(): Promise<Testimonial[]> {
+    if (supabase) {
+      const { data, error } = await supabase.from('testimonials').select('*');
+      if (!error && data && data.length > 0) {
+        return data.map((t) => ({
+          id: t.id,
+          customerName: t.customer_name,
+          designation: t.designation,
+          projectName: t.project_name,
+          residenceType: t.residence_type,
+          quote: t.quote,
+          story: t.story,
+          rating: t.rating,
+          isDemo: Boolean(t.is_demo),
+        }));
+      }
+    }
+    return readLocal<Testimonial[]>(KEYS.testimonials, INITIAL_TESTIMONIALS);
+  },
+
+  // --- PUBLIC WRITE-ONLY SUBMISSIONS ---
+  async submitEnquiry(
+    payload: Omit<Enquiry, 'id' | 'status' | 'createdAt' | 'updatedAt' | 'activities'>,
+  ): Promise<{ referenceId: string }> {
+    const referenceId = `AUR-${Date.now().toString().slice(-6)}`;
+    const now = new Date().toISOString();
+
+    if (supabase) {
+      const { error } = await supabase.from('enquiries').insert({
+        full_name: payload.fullName,
+        age_range: payload.ageRange,
+        gender: payload.gender,
+        mobile: payload.mobile,
+        email: payload.email,
+        current_city: payload.currentCity,
+        occupation: payload.occupation,
+        employment_type: payload.employmentType,
+        annual_income_range: payload.annualIncomeRange,
+        company_name: payload.companyName,
+        interested_project_id: payload.interestedProjectId || null,
+        interested_project_name: payload.interestedProjectName,
+        preferred_location: payload.preferredLocation,
+        configuration: payload.configuration,
+        budget_range: payload.budgetRange,
+        purchase_purpose: payload.purchasePurpose,
+        purchase_timeline: payload.purchaseTimeline,
+        financing_preference: payload.financingPreference,
+        privacy_consent: payload.privacyConsent,
+        source: payload.source,
+      });
+      if (!error) return { referenceId };
+    }
+
+    const existing = readLocal<Enquiry[]>(KEYS.enquiries, INITIAL_ENQUIRIES);
+    const created: Enquiry = {
+      ...payload,
+      id: referenceId,
+      status: 'New',
+      createdAt: now,
+      updatedAt: now,
+      activities: [
+        {
+          id: `act-${Date.now()}`,
+          enquiryId: referenceId,
+          authorName: 'System',
+          activityType: 'Note',
+          note: `Enquiry captured via ${payload.source}.`,
+          createdAt: now,
+        },
+      ],
+    };
+    writeLocal(KEYS.enquiries, [created, ...existing]);
+    return { referenceId };
+  },
+
+  async submitSiteVisit(
+    payload: Omit<SiteVisit, 'id' | 'status' | 'createdAt'>,
+  ): Promise<{ referenceId: string }> {
+    const referenceId = `SV-${Date.now().toString().slice(-5)}`;
+    const now = new Date().toISOString();
+
+    if (supabase) {
+      const { error } = await supabase.from('site_visits').insert({
+        project_id: payload.projectId || null,
+        project_name: payload.projectName,
+        visitor_name: payload.visitorName,
+        mobile: payload.mobile,
+        email: payload.email,
+        preferred_date: payload.preferredDate,
+        preferred_slot: payload.preferredSlot,
+        guests: payload.guests,
+        notes: payload.notes,
+      });
+      if (!error) return { referenceId };
+    }
+
+    const existing = readLocal<SiteVisit[]>(KEYS.siteVisits, INITIAL_SITE_VISITS);
+    const created: SiteVisit = {
+      ...payload,
+      id: referenceId,
+      status: 'Requested',
+      createdAt: now,
+    };
+    writeLocal(KEYS.siteVisits, [created, ...existing]);
+    return { referenceId };
+  },
+
+  // --- ADMIN AUTHENTICATION ---
+  async getAdminSession(): Promise<AdminSession | null> {
+    if (supabase) {
+      const { data } = await supabase.auth.getSession();
+      if (data.session?.user) {
+        return {
+          email: data.session.user.email || 'staff@aurevia',
+          name: data.session.user.user_metadata?.full_name || 'Aurevia Director',
+          role: 'admin',
+          mode: 'supabase',
+        };
+      }
+      return null;
+    }
+
+    try {
+      const raw = sessionStorage.getItem(KEYS.adminSession);
+      return raw ? (JSON.parse(raw) as AdminSession) : null;
+    } catch {
+      return null;
+    }
+  },
+
+  async signInWithSupabase(email: string, password: string): Promise<{ session?: AdminSession; error?: string }> {
+    if (!supabase) {
+      return { error: 'Supabase environment variables are not configured. Use Demo Sandbox mode.' };
+    }
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error || !data.user) {
+      return { error: error?.message || 'Invalid credentials.' };
+    }
+    const session: AdminSession = {
+      email: data.user.email || email,
+      name: data.user.user_metadata?.full_name || email.split('@')[0],
+      role: 'admin',
+      mode: 'supabase',
+    };
+    return { session };
+  },
+
+  async enterDemoAdminSession(operatorName = 'Director — Demo Workspace'): Promise<AdminSession> {
+    const session: AdminSession = {
+      email: 'demo-director@aurevia.local',
+      name: operatorName,
+      role: 'admin',
+      mode: 'demo-local',
+    };
+    sessionStorage.setItem(KEYS.adminSession, JSON.stringify(session));
+    return session;
+  },
+
+  async signOutAdmin(): Promise<void> {
+    if (supabase) {
+      await supabase.auth.signOut();
+    }
+    sessionStorage.removeItem(KEYS.adminSession);
+  },
+
+  // --- ADMIN CRM & CMS OPERATIONS (Only called inside protected /admin) ---
+  async getEnquiries(): Promise<Enquiry[]> {
+    if (supabase) {
+      const { data, error } = await supabase
+        .from('enquiries')
+        .select('*, lead_activities(*)')
+        .order('created_at', { ascending: false });
+      if (!error && data) {
+        return data.map((e) => ({
+          id: e.id,
+          fullName: e.full_name,
+          ageRange: e.age_range ?? undefined,
+          gender: e.gender ?? undefined,
+          mobile: e.mobile,
+          email: e.email,
+          currentCity: e.current_city,
+          occupation: e.occupation ?? undefined,
+          employmentType: e.employment_type ?? undefined,
+          annualIncomeRange: e.annual_income_range ?? undefined,
+          companyName: e.company_name ?? undefined,
+          interestedProjectId: e.interested_project_id ?? undefined,
+          interestedProjectName: e.interested_project_name || 'General Portfolio',
+          preferredLocation: e.preferred_location || '',
+          configuration: e.configuration || '',
+          budgetRange: e.budget_range || '',
+          purchasePurpose: e.purchase_purpose || '',
+          purchaseTimeline: e.purchase_timeline || '',
+          financingPreference: e.financing_preference || '',
+          privacyConsent: Boolean(e.privacy_consent),
+          status: e.status as LeadStatus,
+          assignedRepId: e.assigned_rep_id ?? undefined,
+          source: e.source,
+          createdAt: e.created_at,
+          updatedAt: e.updated_at,
+          activities: (e.lead_activities || []).map((a: Record<string, unknown>) => ({
+            id: String(a.id),
+            enquiryId: String(a.enquiry_id),
+            authorName: String(a.author_name),
+            activityType: (a.activity_type as LeadActivity['activityType']) || 'Note',
+            note: String(a.note),
+            createdAt: String(a.created_at),
+          })),
+        }));
+      }
+    }
+    return readLocal<Enquiry[]>(KEYS.enquiries, INITIAL_ENQUIRIES);
+  },
+
+  async updateEnquiry(
+    id: string,
+    patch: Partial<Pick<Enquiry, 'status' | 'assignedRepId'>>,
+  ): Promise<Enquiry[]> {
+    const now = new Date().toISOString();
+    if (supabase) {
+      await supabase
+        .from('enquiries')
+        .update({
+          ...(patch.status ? { status: patch.status } : {}),
+          ...(patch.assignedRepId !== undefined ? { assigned_rep_id: patch.assignedRepId || null } : {}),
+          updated_at: now,
+        })
+        .eq('id', id);
+    }
+
+    const list = readLocal<Enquiry[]>(KEYS.enquiries, INITIAL_ENQUIRIES);
+    const updated = list.map((item) =>
+      item.id === id ? { ...item, ...patch, updatedAt: now } : item,
+    );
+    writeLocal(KEYS.enquiries, updated);
+    return updated;
+  },
+
+  async addLeadActivity(
+    enquiryId: string,
+    activity: Omit<LeadActivity, 'id' | 'enquiryId' | 'createdAt'>,
+  ): Promise<Enquiry[]> {
+    const now = new Date().toISOString();
+    const newActivity: LeadActivity = {
+      id: `act-${Date.now()}`,
+      enquiryId,
+      authorName: activity.authorName,
+      activityType: activity.activityType,
+      note: activity.note,
+      createdAt: now,
+    };
+
+    if (supabase) {
+      await supabase.from('lead_activities').insert({
+        enquiry_id: enquiryId,
+        author_name: activity.authorName,
+        activity_type: activity.activityType,
+        note: activity.note,
+      });
+    }
+
+    const list = readLocal<Enquiry[]>(KEYS.enquiries, INITIAL_ENQUIRIES);
+    const updated = list.map((item) =>
+      item.id === enquiryId
+        ? { ...item, updatedAt: now, activities: [newActivity, ...item.activities] }
+        : item,
+    );
+    writeLocal(KEYS.enquiries, updated);
+    return updated;
+  },
+
+  async getSalesReps(): Promise<SalesRepresentative[]> {
+    if (supabase) {
+      const { data, error } = await supabase.from('sales_representatives').select('*');
+      if (!error && data && data.length > 0) {
+        return data.map((r) => ({
+          id: r.id,
+          name: r.name,
+          title: r.title,
+          email: r.email,
+          phone: r.phone || '',
+          region: r.region || '',
+          active: Boolean(r.active),
+        }));
+      }
+    }
+    return readLocal<SalesRepresentative[]>(KEYS.reps, INITIAL_SALES_REPS);
+  },
+
+  async getSiteVisits(): Promise<SiteVisit[]> {
+    if (supabase) {
+      const { data, error } = await supabase
+        .from('site_visits')
+        .select('*')
+        .order('created_at', { ascending: false });
+      if (!error && data) {
+        return data.map((v) => ({
+          id: v.id,
+          projectId: v.project_id || '',
+          projectName: v.project_name,
+          visitorName: v.visitor_name,
+          mobile: v.mobile,
+          email: v.email,
+          preferredDate: v.preferred_date,
+          preferredSlot: v.preferred_slot,
+          guests: v.guests,
+          notes: v.notes ?? undefined,
+          status: v.status,
+          createdAt: v.created_at,
+        }));
+      }
+    }
+    return readLocal<SiteVisit[]>(KEYS.siteVisits, INITIAL_SITE_VISITS);
+  },
+
+  async updateSiteVisitStatus(id: string, status: SiteVisit['status']): Promise<SiteVisit[]> {
+    if (supabase) {
+      await supabase.from('site_visits').update({ status }).eq('id', id);
+    }
+    const list = readLocal<SiteVisit[]>(KEYS.siteVisits, INITIAL_SITE_VISITS);
+    const updated = list.map((v) => (v.id === id ? { ...v, status } : v));
+    writeLocal(KEYS.siteVisits, updated);
+    return updated;
+  },
+
+  async upsertProject(project: Project): Promise<Project[]> {
+    if (supabase) {
+      await supabase.from('projects').upsert({
+        id: project.id,
+        slug: project.slug,
+        name: project.name,
+        subtitle: project.subtitle,
+        location: project.location,
+        city: project.city,
+        status: project.status,
+        property_type: project.propertyType,
+        tagline: project.tagline,
+        description: project.description,
+        completion_year: project.completionYear ?? null,
+        num_buildings: project.numBuildings,
+        num_units: project.numUnits,
+        construction_progress: project.constructionProgress,
+        current_stage: project.currentStage,
+        expected_possession: project.expectedPossession ?? null,
+        expected_launch: project.expectedLaunch ?? null,
+        starting_price_inr: project.startingPriceInr,
+        price_display: project.priceDisplay,
+        carpet_area_range: project.carpetAreaRange,
+        rera_number: project.reraNumber,
+        hero_image: project.heroImage,
+        featured: project.featured,
+        highlights: project.highlights,
+        nearby_landmarks: project.nearbyLandmarks,
+        floor_plans: project.floorPlans,
+      });
+    }
+
+    const existing = readLocal<Project[]>(KEYS.projects, INITIAL_PROJECTS);
+    const exists = existing.some((p) => p.id === project.id);
+    const updated = exists
+      ? existing.map((p) => (p.id === project.id ? project : p))
+      : [project, ...existing];
+    writeLocal(KEYS.projects, updated);
+    return updated;
+  },
+
+  async addConstructionUpdate(
+    projectId: string,
+    update: Omit<ConstructionUpdate, 'id'>,
+  ): Promise<Project[]> {
+    const newUpdate: ConstructionUpdate = { ...update, id: `cu-${Date.now()}` };
+    if (supabase) {
+      await supabase.from('construction_updates').insert({
+        project_id: projectId,
+        milestone_title: update.milestoneTitle,
+        update_date: update.updateDate,
+        progress_percent: update.progressPercent,
+        summary: update.summary,
+        image_url: update.imageUrl ?? null,
+      });
+      await supabase
+        .from('projects')
+        .update({ construction_progress: update.progressPercent, current_stage: update.milestoneTitle })
+        .eq('id', projectId);
+    }
+
+    const existing = readLocal<Project[]>(KEYS.projects, INITIAL_PROJECTS);
+    const updated = existing.map((p) =>
+      p.id === projectId
+        ? {
+            ...p,
+            constructionProgress: update.progressPercent,
+            currentStage: update.milestoneTitle,
+            constructionUpdates: [newUpdate, ...p.constructionUpdates],
+          }
+        : p,
+    );
+    writeLocal(KEYS.projects, updated);
+    return updated;
+  },
+
+  async uploadMediaFile(file: File, bucket: 'project-media' | 'project-brochures'): Promise<string> {
+    if (supabase) {
+      const path = `${Date.now()}-${file.name.replace(/\s+/g, '-')}`;
+      const { error } = await supabase.storage.from(bucket).upload(path, file);
+      if (!error) {
+        const { data } = supabase.storage.from(bucket).getPublicUrl(path);
+        return data.publicUrl;
+      }
+    }
+
+    return await new Promise<string>((resolve) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result));
+      reader.readAsDataURL(file);
+    });
+  },
+
+  exportEnquiriesCSV(enquiries: Enquiry[], reps: SalesRepresentative[]): void {
+    const headers = [
+      'Reference ID',
+      'Full Name',
+      'Mobile',
+      'Email',
+      'Current City',
+      'Project',
+      'Configuration',
+      'Budget Range',
+      'Timeline',
+      'Status',
+      'Assigned Advisor',
+      'Source',
+      'Created At',
+    ];
+    const escape = (val: string) => `"${(val || '').replace(/"/g, '""')}"`;
+    const rows = enquiries.map((e) => {
+      const repName = reps.find((r) => r.id === e.assignedRepId)?.name || 'Unassigned';
+      return [
+        e.id,
+        e.fullName,
+        e.mobile,
+        e.email,
+        e.currentCity,
+        e.interestedProjectName,
+        e.configuration,
+        e.budgetRange,
+        e.purchaseTimeline,
+        e.status,
+        repName,
+        e.source,
+        e.createdAt,
+      ]
+        .map(escape)
+        .join(',');
+    });
+    const csv = [headers.map(escape).join(','), ...rows].join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `aurevia-crm-leads-${new Date().toISOString().slice(0, 10)}.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
+  },
+
+  downloadProjectBrochure(project: Project): void {
+    const html = `<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>${project.brochureTitle}</title>
+<style>
+  body { font-family: Georgia, serif; background: #101216; color: #F5F1E8; padding: 48px; max-width: 820px; margin: auto; line-height: 1.6; }
+  .brand { color: #C8A96E; letter-spacing: 0.28em; font-size: 12px; text-transform: uppercase; font-family: sans-serif; }
+  h1 { font-size: 42px; margin: 12px 0 4px; font-weight: 500; }
+  .sub { color: #A5A5A5; font-size: 18px; margin-bottom: 24px; }
+  .meta { border-top: 1px solid rgba(200,169,110,0.35); border-bottom: 1px solid rgba(200,169,110,0.35); padding: 18px 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; font-family: sans-serif; font-size: 13px; }
+  .label { color: #A5A5A5; font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; }
+  .val { color: #F5F1E8; font-weight: 600; margin-top: 4px; }
+  h2 { color: #C8A96E; font-size: 22px; margin-top: 32px; border-bottom: 1px solid rgba(245,241,232,0.12); padding-bottom: 6px; }
+  ul { padding-left: 20px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-family: sans-serif; font-size: 13px; }
+  th, td { text-align: left; padding: 10px; border-bottom: 1px solid rgba(245,241,232,0.12); }
+  th { color: #C8A96E; font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; }
+  .disclaimer { margin-top: 40px; padding: 16px; border: 1px solid rgba(200,169,110,0.3); font-family: sans-serif; font-size: 11px; color: #A5A5A5; }
+</style>
+</head>
+<body>
+  <div class="brand">AUREVIA REALTY &amp; DEVELOPMENTS • PRIVATE DOSSIER</div>
+  <h1>${project.name}</h1>
+  <div class="sub">${project.subtitle} — ${project.location}</div>
+  <div class="meta">
+    <div><div class="label">Status</div><div class="val">${project.status.toUpperCase()} (${project.constructionProgress}%)</div></div>
+    <div><div class="label">Indicative Pricing</div><div class="val">${project.priceDisplay}</div></div>
+    <div><div class="label">Carpet Area</div><div class="val">${project.carpetAreaRange}</div></div>
+  </div>
+  <h2>Architectural Overview</h2>
+  <p>${project.description}</p>
+  <h2>Signature Highlights</h2>
+  <ul>${project.highlights.map((h) => `<li>${h}</li>`).join('')}</ul>
+  <h2>Residence Configurations (Illustrative)</h2>
+  <table>
+    <thead><tr><th>Configuration</th><th>Carpet Area</th><th>Orientation</th><th>Indicative Price</th></tr></thead>
+    <tbody>${project.configurations
+      .map(
+        (c) =>
+          `<tr><td>${c.name}</td><td>${c.carpetAreaSqft.toLocaleString('en-IN')} sq. ft.</td><td>${c.facing}</td><td>${c.priceDisplay}</td></tr>`,
+      )
+      .join('')}</tbody>
+  </table>
+  <div class="disclaimer">
+    <strong>Demonstration Disclosure:</strong> ${project.reraNumber}. AUREVIA Realty &amp; Developments is a fictional luxury developer showcase. All specifications, pricing, and completion timelines in this downloadable dossier are illustrative demonstration content.
+  </div>
+</body>
+</html>`;
+    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${project.slug}-aurevia-brochure.html`;
+    link.click();
+    URL.revokeObjectURL(url);
+  },
+};
