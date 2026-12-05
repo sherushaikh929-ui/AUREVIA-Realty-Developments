@@ -44,6 +44,7 @@ export function Footer() {
               <li><Link to="/projects/completed" className="hover:text-[#F5F1E8]">Completed</Link></li>
               <li><Link to="/projects/ongoing" className="hover:text-[#F5F1E8]">Ongoing</Link></li>
               <li><Link to="/projects/upcoming" className="hover:text-[#F5F1E8]">Upcoming</Link></li>
+              <li><Link to="/gallery" className="hover:text-[#F5F1E8]">Architectural Gallery</Link></li>
               <li><Link to="/tools" className="hover:text-[#F5F1E8]">EMI &amp; Cost Tools</Link></li>
             </ul>
           </div>
@@ -58,6 +59,7 @@ export function Footer() {
               <li><Link to="/experience" className="hover:text-[#F5F1E8]">Our Experience</Link></li>
               <li><Link to="/stories" className="hover:text-[#F5F1E8]">Customer Stories</Link></li>
               <li><Link to="/insights" className="hover:text-[#F5F1E8]">Architectural Insights</Link></li>
+              <li><Link to="/faq" className="hover:text-[#F5F1E8]">FAQ</Link></li>
               <li><Link to="/careers" className="hover:text-[#F5F1E8]">Careers</Link></li>
             </ul>
           </div>

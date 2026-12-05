@@ -9,6 +9,8 @@
   <url><loc>https://aurevia-developments.example.com/experience</loc><priority>0.8</priority></url>
   <url><loc>https://aurevia-developments.example.com/stories</loc><priority>0.7</priority></url>
   <url><loc>https://aurevia-developments.example.com/insights</loc><priority>0.7</priority></url>
+  <url><loc>https://aurevia-developments.example.com/gallery</loc><priority>0.8</priority></url>
+  <url><loc>https://aurevia-developments.example.com/faq</loc><priority>0.7</priority></url>
   <url><loc>https://aurevia-developments.example.com/tools</loc><priority>0.8</priority></url>
   <url><loc>https://aurevia-developments.example.com/enquire</loc><priority>0.9</priority></url>
   <url><loc>https://aurevia-developments.example.com/contact</loc><priority>0.8</priority></url>

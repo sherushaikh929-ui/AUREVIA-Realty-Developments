@@ -26,6 +26,8 @@ import {
 import { EASE_LUXURY } from '../components/motion/constants';
 import { ProjectCard } from '../components/projects/ProjectCard';
 import { EarlyInterestModal } from '../components/projects/EarlyInterestModal';
+import { FaqAccordion } from '../components/common/FaqAccordion';
+import { AUREVIA_FAQS } from '../data/faqData';
 import { SEOHead } from '../components/common/SEOHead';
 import { trackEvent } from '../utils/analytics';
 
@@ -512,6 +514,29 @@ export function HomePage() {
               />
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* 7.5. FREQUENTLY ASKED QUESTIONS PREVIEW */}
+      <section className="border-t border-[#F5F1E8]/10 bg-[#101216] py-24 lg:py-28">
+        <div className="mx-auto max-w-[1180px] px-5 sm:px-8 lg:px-12">
+          <div className="flex flex-col justify-between gap-6 pb-10 md:flex-row md:items-end">
+            <div>
+              <SectionEyebrow label="Advisory Clarity" />
+              <h2 className="mt-4 font-serif text-4xl font-normal text-[#F5F1E8] sm:text-5xl">
+                Frequently Asked Questions
+              </h2>
+            </div>
+            <Link
+              to="/faq"
+              className="group inline-flex items-center gap-2 border-b border-[#C8A96E] pb-1.5 text-xs uppercase tracking-[0.22em] text-[#C8A96E] hover:text-[#F5F1E8]"
+            >
+              <span>Explore Full FAQ</span>
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
+          </div>
+
+          <FaqAccordion items={AUREVIA_FAQS.slice(0, 4)} />
         </div>
       </section>
 

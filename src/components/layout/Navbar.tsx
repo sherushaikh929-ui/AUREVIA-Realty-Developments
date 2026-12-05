@@ -10,6 +10,7 @@ const DEVELOPMENT_LINKS = [
   { label: 'Completed Landmarks', desc: 'Delivered & occupied residences', to: '/projects/completed' },
   { label: 'Ongoing Developments', desc: 'Active construction & live milestones', to: '/projects/ongoing' },
   { label: 'Upcoming Launches', desc: 'Pre-launch priority registrations', to: '/projects/upcoming' },
+  { label: 'Visual Gallery', desc: 'Curated architectural & interior plates', to: '/gallery' },
   { label: 'Calculators & Compare', desc: 'EMI, stamp duty & comparison desk', to: '/tools' },
 ];
 
@@ -18,6 +19,7 @@ const FIRM_LINKS = [
   { label: 'Our Experience', desc: 'Materiality, craft & structural rigor', to: '/experience' },
   { label: 'Customer Stories', desc: 'Illustrative homeowner perspectives', to: '/stories' },
   { label: 'Insights & Journal', desc: 'Architectural & market perspectives', to: '/insights' },
+  { label: 'Frequently Asked Questions', desc: 'Specs, RERA, pricing & site visits', to: '/faq' },
   { label: 'Careers', desc: 'Join our studio & engineering teams', to: '/careers' },
 ];
 
@@ -197,12 +199,21 @@ export function Navbar() {
           </div>
 
           <Link
-            to="/experience"
+            to="/gallery"
             className={`text-xs uppercase tracking-[0.2em] transition-colors ${
-              location.pathname === '/experience' ? 'text-[#C8A96E]' : 'text-[#F5F1E8]/85 hover:text-[#C8A96E]'
+              location.pathname === '/gallery' ? 'text-[#C8A96E]' : 'text-[#F5F1E8]/85 hover:text-[#C8A96E]'
             }`}
           >
-            Experience
+            Gallery
+          </Link>
+
+          <Link
+            to="/faq"
+            className={`text-xs uppercase tracking-[0.2em] transition-colors ${
+              location.pathname === '/faq' ? 'text-[#C8A96E]' : 'text-[#F5F1E8]/85 hover:text-[#C8A96E]'
+            }`}
+          >
+            FAQ
           </Link>
 
           <Link
