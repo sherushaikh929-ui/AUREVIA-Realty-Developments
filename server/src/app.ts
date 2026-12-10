@@ -49,7 +49,7 @@ export function createApp() {
   if (fs.existsSync(clientDist)) {
     app.use(express.static(clientDist));
     app.get(/^(?!\/api|\/uploads).*/, (_req, res) => {
-      res.sendFile(path.join(clientDist, 'index.html'));
+      res.sendFile('index.html', { root: clientDist });
     });
   }
 
