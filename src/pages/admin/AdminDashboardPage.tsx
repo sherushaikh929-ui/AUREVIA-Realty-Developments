@@ -305,7 +305,11 @@ export function AdminDashboardPage() {
               <p className="text-[11px] text-[#A5A5A5]">
                 Signed in as {session.name} •{' '}
                 <span className="text-[#C8A96E]">
-                  {session.mode === 'supabase' ? 'Supabase Live' : 'Local Demo Sandbox'}
+                  {session.mode === 'supabase'
+                    ? 'Supabase Live'
+                    : session.mode === 'rest-api'
+                      ? 'REST API + Database Live'
+                      : 'Local Demo Sandbox'}
                 </span>
               </p>
             </div>
@@ -316,6 +320,17 @@ export function AdminDashboardPage() {
               <span className="border border-[#C8A96E]/50 bg-[#191D24] px-3 py-1.5 text-xs text-[#C8A96E]">
                 {saveNotice}
               </span>
+            )}
+            {session.mode === 'rest-api' && (
+              <a
+                href="/api/docs"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 border border-[#C8A96E]/45 px-3.5 py-2 text-xs uppercase tracking-[0.16em] text-[#C8A96E] hover:bg-[#C8A96E] hover:text-[#101216]"
+              >
+                <ExternalLink className="h-3.5 w-3.5" />
+                <span>API Explorer</span>
+              </a>
             )}
             <Link
               to="/"

@@ -27,7 +27,53 @@ const KEYS = {
   testimonials: 'aurevia_db_testimonials_v1',
   siteVisits: 'aurevia_db_site_visits_v1',
   adminSession: 'aurevia_admin_session_v1',
+  apiToken: 'aurevia_api_jwt_v1',
 };
+
+const API_BASE = ((import.meta.env.VITE_API_URL as string | undefined) || '/api').replace(/\/$/, '');
+
+let apiHealthyCache: boolean | null = null;
+let apiHealthPromise: Promise<boolean> | null = null;
+
+async function isRestApiAvailable(): Promise<boolean> {
+  if (isSupabaseConfigured) return false;
+  if (apiHealthyCache !== null) return apiHealthyCache;
+  if (!apiHealthPromise) {
+    apiHealthPromise = fetch(`${API_BASE}/health`, { method: 'GET' })
+      .then((res) => {
+        apiHealthyCache = res.ok;
+        return res.ok;
+      })
+      .catch(() => {
+        apiHealthyCache = false;
+        return false;
+      });
+  }
+  return apiHealthPromise;
+}
+
+function getApiToken(): string | null {
+  try {
+    return sessionStorage.getItem(KEYS.apiToken);
+  } catch {
+    return null;
+  }
+}
+
+async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const token = getApiToken();
+  const headers = new Headers(init.headers);
+  if (token) headers.set('Authorization', `Bearer ${token}`);
+  if (!(init.body instanceof FormData) && !headers.has('Content-Type')) {
+    headers.set('Content-Type', 'application/json');
+  }
+  const res = await fetch(`${API_BASE}${path}`, { ...init, headers });
+  if (!res.ok) {
+    const errBody = await res.json().catch(() => ({}));
+    throw new Error((errBody as { error?: string }).error || `API error ${res.status}`);
+  }
+  return (await res.json()) as T;
+}
 
 function readLocal<T>(key: string, fallback: T): T {
   try {
@@ -50,16 +96,26 @@ function writeLocal<T>(key: string, value: T): void {
   }
 }
 
+export type BackendMode = 'supabase' | 'rest-api' | 'demo-local';
+
 export interface AdminSession {
   email: string;
   name: string;
   role: 'admin' | 'sales_rep';
-  mode: 'supabase' | 'demo-local';
+  mode: BackendMode;
 }
 
 export const dataService = {
-  getBackendMode(): 'supabase' | 'demo-local' {
-    return isSupabaseConfigured ? 'supabase' : 'demo-local';
+  getBackendMode(): BackendMode {
+    if (isSupabaseConfigured) return 'supabase';
+    if (apiHealthyCache === true) return 'rest-api';
+    return 'demo-local';
+  },
+
+  async detectBackendMode(): Promise<BackendMode> {
+    if (isSupabaseConfigured) return 'supabase';
+    const ok = await isRestApiAvailable();
+    return ok ? 'rest-api' : 'demo-local';
   },
 
   // --- PUBLIC PORTFOLIO READS ---
@@ -134,10 +190,26 @@ export const dataService = {
         }));
       }
     }
+
+    if (await isRestApiAvailable()) {
+      try {
+        return await apiFetch<Project[]>('/projects');
+      } catch {
+        // Fallback to local seed
+      }
+    }
+
     return readLocal<Project[]>(KEYS.projects, INITIAL_PROJECTS);
   },
 
   async getProjectBySlug(slug: string): Promise<Project | undefined> {
+    if (await isRestApiAvailable()) {
+      try {
+        return await apiFetch<Project>(`/projects/${encodeURIComponent(slug)}`);
+      } catch {
+        // Fallback
+      }
+    }
     const projects = await this.getProjects();
     return projects.find((p) => p.slug === slug);
   },
@@ -158,6 +230,15 @@ export const dataService = {
         }));
       }
     }
+
+    if (await isRestApiAvailable()) {
+      try {
+        return await apiFetch<SiteStatistic[]>('/statistics');
+      } catch {
+        // Fallback
+      }
+    }
+
     return readLocal<SiteStatistic[]>(KEYS.stats, INITIAL_STATISTICS);
   },
 
@@ -175,6 +256,14 @@ export const dataService = {
         })),
       );
     }
+
+    if ((await isRestApiAvailable()) && getApiToken()) {
+      return await apiFetch<SiteStatistic[]>('/admin/statistics', {
+        method: 'PUT',
+        body: JSON.stringify(stats),
+      });
+    }
+
     writeLocal(KEYS.stats, stats);
     return stats;
   },
@@ -196,6 +285,15 @@ export const dataService = {
         }));
       }
     }
+
+    if (await isRestApiAvailable()) {
+      try {
+        return await apiFetch<Testimonial[]>('/testimonials');
+      } catch {
+        // Fallback
+      }
+    }
+
     return readLocal<Testimonial[]>(KEYS.testimonials, INITIAL_TESTIMONIALS);
   },
 
@@ -203,10 +301,8 @@ export const dataService = {
   async submitEnquiry(
     payload: Omit<Enquiry, 'id' | 'status' | 'createdAt' | 'updatedAt' | 'activities'>,
   ): Promise<{ referenceId: string }> {
-    const referenceId = `AUR-${Date.now().toString().slice(-6)}`;
-    const now = new Date().toISOString();
-
     if (supabase) {
+      const referenceId = `AUR-${Date.now().toString().slice(-6)}`;
       const { error } = await supabase.from('enquiries').insert({
         full_name: payload.fullName,
         age_range: payload.ageRange,
@@ -232,6 +328,15 @@ export const dataService = {
       if (!error) return { referenceId };
     }
 
+    if (await isRestApiAvailable()) {
+      return await apiFetch<{ referenceId: string }>('/enquiries', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      });
+    }
+
+    const referenceId = `AUR-${Date.now().toString().slice(-6)}`;
+    const now = new Date().toISOString();
     const existing = readLocal<Enquiry[]>(KEYS.enquiries, INITIAL_ENQUIRIES);
     const created: Enquiry = {
       ...payload,
@@ -257,10 +362,8 @@ export const dataService = {
   async submitSiteVisit(
     payload: Omit<SiteVisit, 'id' | 'status' | 'createdAt'>,
   ): Promise<{ referenceId: string }> {
-    const referenceId = `SV-${Date.now().toString().slice(-5)}`;
-    const now = new Date().toISOString();
-
     if (supabase) {
+      const referenceId = `SV-${Date.now().toString().slice(-5)}`;
       const { error } = await supabase.from('site_visits').insert({
         project_id: payload.projectId || null,
         project_name: payload.projectName,
@@ -275,6 +378,15 @@ export const dataService = {
       if (!error) return { referenceId };
     }
 
+    if (await isRestApiAvailable()) {
+      return await apiFetch<{ referenceId: string }>('/site-visits', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      });
+    }
+
+    const referenceId = `SV-${Date.now().toString().slice(-5)}`;
+    const now = new Date().toISOString();
     const existing = readLocal<SiteVisit[]>(KEYS.siteVisits, INITIAL_SITE_VISITS);
     const created: SiteVisit = {
       ...payload,
@@ -301,6 +413,18 @@ export const dataService = {
       return null;
     }
 
+    if ((await isRestApiAvailable()) && getApiToken()) {
+      try {
+        const res = await apiFetch<{ user: { email: string; name: string; role: 'admin' | 'sales_rep' } }>(
+          '/auth/me',
+        );
+        return { ...res.user, mode: 'rest-api' };
+      } catch {
+        sessionStorage.removeItem(KEYS.apiToken);
+        return null;
+      }
+    }
+
     try {
       const raw = sessionStorage.getItem(KEYS.adminSession);
       return raw ? (JSON.parse(raw) as AdminSession) : null;
@@ -311,7 +435,7 @@ export const dataService = {
 
   async signInWithSupabase(email: string, password: string): Promise<{ session?: AdminSession; error?: string }> {
     if (!supabase) {
-      return { error: 'Supabase environment variables are not configured. Use Demo Sandbox mode.' };
+      return { error: 'Supabase environment variables are not configured.' };
     }
     const { data, error } = await supabase.auth.signInWithPassword({ email, password });
     if (error || !data.user) {
@@ -324,6 +448,25 @@ export const dataService = {
       mode: 'supabase',
     };
     return { session };
+  },
+
+  async signInWithRestApi(
+    email: string,
+    password: string,
+  ): Promise<{ session?: AdminSession; error?: string }> {
+    try {
+      const data = await apiFetch<{
+        token: string;
+        user: { email: string; name: string; role: 'admin' | 'sales_rep' };
+      }>('/auth/login', {
+        method: 'POST',
+        body: JSON.stringify({ email, password }),
+      });
+      sessionStorage.setItem(KEYS.apiToken, data.token);
+      return { session: { ...data.user, mode: 'rest-api' } };
+    } catch (err) {
+      return { error: err instanceof Error ? err.message : 'Login failed.' };
+    }
   },
 
   async enterDemoAdminSession(operatorName = 'Director — Demo Workspace'): Promise<AdminSession> {
@@ -341,10 +484,11 @@ export const dataService = {
     if (supabase) {
       await supabase.auth.signOut();
     }
+    sessionStorage.removeItem(KEYS.apiToken);
     sessionStorage.removeItem(KEYS.adminSession);
   },
 
-  // --- ADMIN CRM & CMS OPERATIONS (Only called inside protected /admin) ---
+  // --- ADMIN CRM & CMS OPERATIONS ---
   async getEnquiries(): Promise<Enquiry[]> {
     if (supabase) {
       const { data, error } = await supabase
@@ -389,6 +533,11 @@ export const dataService = {
         }));
       }
     }
+
+    if ((await isRestApiAvailable()) && getApiToken()) {
+      return await apiFetch<Enquiry[]>('/admin/enquiries');
+    }
+
     return readLocal<Enquiry[]>(KEYS.enquiries, INITIAL_ENQUIRIES);
   },
 
@@ -406,6 +555,13 @@ export const dataService = {
           updated_at: now,
         })
         .eq('id', id);
+    }
+
+    if ((await isRestApiAvailable()) && getApiToken()) {
+      return await apiFetch<Enquiry[]>(`/admin/enquiries/${encodeURIComponent(id)}`, {
+        method: 'PATCH',
+        body: JSON.stringify(patch),
+      });
     }
 
     const list = readLocal<Enquiry[]>(KEYS.enquiries, INITIAL_ENQUIRIES);
@@ -439,6 +595,13 @@ export const dataService = {
       });
     }
 
+    if ((await isRestApiAvailable()) && getApiToken()) {
+      return await apiFetch<Enquiry[]>(`/admin/enquiries/${encodeURIComponent(enquiryId)}/activities`, {
+        method: 'POST',
+        body: JSON.stringify(activity),
+      });
+    }
+
     const list = readLocal<Enquiry[]>(KEYS.enquiries, INITIAL_ENQUIRIES);
     const updated = list.map((item) =>
       item.id === enquiryId
@@ -464,6 +627,11 @@ export const dataService = {
         }));
       }
     }
+
+    if ((await isRestApiAvailable()) && getApiToken()) {
+      return await apiFetch<SalesRepresentative[]>('/admin/sales-reps');
+    }
+
     return readLocal<SalesRepresentative[]>(KEYS.reps, INITIAL_SALES_REPS);
   },
 
@@ -490,6 +658,11 @@ export const dataService = {
         }));
       }
     }
+
+    if ((await isRestApiAvailable()) && getApiToken()) {
+      return await apiFetch<SiteVisit[]>('/admin/site-visits');
+    }
+
     return readLocal<SiteVisit[]>(KEYS.siteVisits, INITIAL_SITE_VISITS);
   },
 
@@ -497,6 +670,14 @@ export const dataService = {
     if (supabase) {
       await supabase.from('site_visits').update({ status }).eq('id', id);
     }
+
+    if ((await isRestApiAvailable()) && getApiToken()) {
+      return await apiFetch<SiteVisit[]>(`/admin/site-visits/${encodeURIComponent(id)}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ status }),
+      });
+    }
+
     const list = readLocal<SiteVisit[]>(KEYS.siteVisits, INITIAL_SITE_VISITS);
     const updated = list.map((v) => (v.id === id ? { ...v, status } : v));
     writeLocal(KEYS.siteVisits, updated);
@@ -535,6 +716,13 @@ export const dataService = {
       });
     }
 
+    if ((await isRestApiAvailable()) && getApiToken()) {
+      return await apiFetch<Project[]>(`/admin/projects/${encodeURIComponent(project.id)}`, {
+        method: 'PUT',
+        body: JSON.stringify(project),
+      });
+    }
+
     const existing = readLocal<Project[]>(KEYS.projects, INITIAL_PROJECTS);
     const exists = existing.some((p) => p.id === project.id);
     const updated = exists
@@ -564,6 +752,13 @@ export const dataService = {
         .eq('id', projectId);
     }
 
+    if ((await isRestApiAvailable()) && getApiToken()) {
+      return await apiFetch<Project[]>(`/admin/projects/${encodeURIComponent(projectId)}/updates`, {
+        method: 'POST',
+        body: JSON.stringify(update),
+      });
+    }
+
     const existing = readLocal<Project[]>(KEYS.projects, INITIAL_PROJECTS);
     const updated = existing.map((p) =>
       p.id === projectId
@@ -587,6 +782,16 @@ export const dataService = {
         const { data } = supabase.storage.from(bucket).getPublicUrl(path);
         return data.publicUrl;
       }
+    }
+
+    if ((await isRestApiAvailable()) && getApiToken()) {
+      const form = new FormData();
+      form.append('file', file);
+      const res = await apiFetch<{ url: string }>('/admin/upload', {
+        method: 'POST',
+        body: form,
+      });
+      return res.url;
     }
 
     return await new Promise<string>((resolve) => {

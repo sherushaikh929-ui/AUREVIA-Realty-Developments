@@ -1,0 +1,1342 @@
+[
+  {
+    "id": "proj-celestia",
+    "slug": "aurevia-celestia",
+    "name": "AUREVIA CELESTIA",
+    "subtitle": "Oceanfront Sky Residences",
+    "location": "Worli Sea Face, Mumbai",
+    "city": "Mumbai",
+    "status": "completed",
+    "propertyType": "Sky Residences",
+    "tagline": "Sculpted limestone and cantilevered glass suspended above the Arabian Sea.",
+    "description": "Completed as AUREVIA’s flagship coastal address in Worli, Aurevia Celestia pairs quiet architectural restraint with panoramic sea views. Twin 54-storey towers house private-elevator residences wrapped in acoustic double-glazed curtain walls, Italian travertine foyers, and deep cantilevered sun decks.",
+    "completionYear": 2024,
+    "numBuildings": 2,
+    "numUnits": 148,
+    "constructionProgress": 100,
+    "currentStage": "Completed & Occupied (Occupancy Certificate Illustrative)",
+    "expectedPossession": "Ready to Move",
+    "startingPriceInr": 145000000,
+    "priceDisplay": "₹14.50 Cr onwards (Demo)",
+    "carpetAreaRange": "3,240 – 6,180 sq. ft.",
+    "reraNumber": "DEMO-RERA-MH-CELESTIA-001 (Illustrative Only)",
+    "heroImage": "/images/hero-skyscraper.jpg",
+    "videoLabel": "Architectural Twilight Film — Celestia Towers",
+    "brochureTitle": "Aurevia Celestia — Collector’s Dossier",
+    "latitude": 19.0096,
+    "longitude": 72.8152,
+    "featured": true,
+    "highlights": [
+      "Private high-speed elevator opening directly into each residence foyer",
+      "12.5-foot clear floor-to-ceiling height in living salons",
+      "55th-floor cantilevered infinity edge sky-pool overlooking Worli Bay",
+      "IGBC Platinum pre-certified envelope with rainwater harvesting & solar facade glazing (Illustrative)"
+    ],
+    "priceInclusions": [
+      "3 Dedicated Covered Parking Bays with 22 kW EV Fast-Charging",
+      "Private Biometric High-Speed Elevator Access into Foyer",
+      "Honed Italian Travertine Flooring & Smoked Walnut Wardrobes",
+      "Bespoke Modular Show & Wet Kitchens with Integrated Appliances",
+      "VRV Multi-Zone Climate Control & Smart Scene Lighting Automation",
+      "5-Year Sky Club Membership & 10-Year Structural Warranty"
+    ],
+    "servicesAndFacilities": [
+      {
+        "category": "Swimming Pool & Aquatics",
+        "items": [
+          "25m Heated Infinity Edge Sky Pool (Level 55)",
+          "Indoor Temperature-Controlled Lap Pool (28°C)",
+          "Private Poolside Lounger Cabanas & Hydro-Jet Deck",
+          "Dedicated Children’s Shallow Splash Lagoon"
+        ]
+      },
+      {
+        "category": "Gym, Fitness & Wellness",
+        "items": [
+          "6,800 sq. ft. Ocean-View Strength & Cardio Gym",
+          "Reformer Pilates, Aerial Yoga & Functional Studio",
+          "Cedar Wood Sauna, Steam Chamber & Cold Plunge Spa",
+          "Private Personal Training & Physiotherapy Suites"
+        ]
+      },
+      {
+        "category": "Concierge & Hospitality",
+        "items": [
+          "24/7 White-Glove Valet, Bellman & Estate Concierge",
+          "Rooftop Members’ Sky Lounge & Private Chef Dining Room",
+          "Acoustically Engineered Private Residents’ Screening Lounge",
+          "Housekeeping, Pet Care & Chauffeur Waiting Lounge"
+        ]
+      },
+      {
+        "category": "Security & Residence Inclusions",
+        "items": [
+          "5-Tier Biometric & ANPR License-Plate Access Control",
+          "42 dB Triple-Laminated Acoustic Curtain Wall Glazing",
+          "MERV-14 Hospital-Grade Centralized Air Purification",
+          "100% Automatic DG Power Backup for Entire Residence"
+        ]
+      }
+    ],
+    "configurations": [
+      {
+        "id": "cfg-cel-1",
+        "name": "4 BHK Sky Suite",
+        "carpetAreaSqft": 3240,
+        "superBuiltUpSqft": 4480,
+        "startingPriceInr": 145000000,
+        "priceDisplay": "₹14.50 Cr",
+        "facing": "Arabian Sea West",
+        "availability": "Limited"
+      },
+      {
+        "id": "cfg-cel-2",
+        "name": "5 BHK Grand Horizon",
+        "carpetAreaSqft": 4650,
+        "superBuiltUpSqft": 6320,
+        "startingPriceInr": 224000000,
+        "priceDisplay": "₹22.40 Cr",
+        "facing": "270° Dual Sea & Skyline",
+        "availability": "Limited"
+      },
+      {
+        "id": "cfg-cel-3",
+        "name": "Duplex Crown Penthouse",
+        "carpetAreaSqft": 6180,
+        "superBuiltUpSqft": 8400,
+        "startingPriceInr": 345000000,
+        "priceDisplay": "₹34.50 Cr",
+        "facing": "360° Panoramic",
+        "availability": "Sold Out"
+      }
+    ],
+    "amenities": [
+      {
+        "id": "am-cel-1",
+        "category": "Sky Club",
+        "title": "55th-Floor Infinity Sky Pool",
+        "description": "Heated saltwater lap pool suspended 680 ft above Worli Sea Face."
+      },
+      {
+        "id": "am-cel-2",
+        "category": "Wellness",
+        "title": "Thermal Hydrotherapy & Hammam",
+        "description": "Private stone spa suites, infrared sauna, and cold plunge chambers."
+      },
+      {
+        "id": "am-cel-3",
+        "category": "Concierge",
+        "title": "24/7 White-Glove Estate Desk",
+        "description": "Valet arrival, private dining coordination, and fine art logistics."
+      },
+      {
+        "id": "am-cel-4",
+        "category": "Architecture",
+        "title": "Double-Height Travertine Lobby",
+        "description": "Museum-scale arrival hall with bespoke bronze fins and acoustics."
+      }
+    ],
+    "images": [
+      {
+        "id": "img-cel-1",
+        "imageUrl": "/images/hero-skyscraper.jpg",
+        "caption": "Westward twilight elevation of Twin Celestia Towers",
+        "category": "Exterior"
+      },
+      {
+        "id": "img-cel-2",
+        "imageUrl": "/images/penthouse-living.jpg",
+        "caption": "Double-height Sky Salon with honed travertine & walnut millwork",
+        "category": "Interiors"
+      },
+      {
+        "id": "img-cel-3",
+        "imageUrl": "/images/sky-infinity-pool.jpg",
+        "caption": "Level 55 cantilevered infinity deck at blue hour",
+        "category": "Amenities"
+      },
+      {
+        "id": "img-cel-4",
+        "imageUrl": "/images/marble-lobby.jpg",
+        "caption": "Grand Arrival Pavilion in bookmatched ivory travertine",
+        "category": "Arrival"
+      },
+      {
+        "id": "img-cel-5",
+        "imageUrl": "/images/spa-sauna.jpg",
+        "caption": "Thermal basalt vitality plunge pool and glass cedar sauna sanctuary",
+        "category": "Amenities"
+      },
+      {
+        "id": "img-cel-6",
+        "imageUrl": "/images/rooftop-lounge.jpg",
+        "caption": "Level 55 sunset members’ sky lounge with stone firepit seating",
+        "category": "Amenities"
+      }
+    ],
+    "constructionUpdates": [
+      {
+        "id": "cu-cel-1",
+        "milestoneTitle": "Full Completion & Handover",
+        "updateDate": "2024-11-15",
+        "progressPercent": 100,
+        "summary": "All 148 residences commissioned; Sky Club Level 55 operational for residents.",
+        "imageUrl": "/images/sky-infinity-pool.jpg"
+      },
+      {
+        "id": "cu-cel-2",
+        "milestoneTitle": "Facade & Travertine Lobby Commissioning",
+        "updateDate": "2024-05-20",
+        "progressPercent": 92,
+        "summary": "Double-glazed unitized facade completed across both 54-storey towers.",
+        "imageUrl": "/images/marble-lobby.jpg"
+      }
+    ],
+    "floorPlans": [
+      {
+        "id": "fp-cel-1",
+        "configurationName": "4 BHK Sky Suite — Typical Floor",
+        "carpetAreaSqft": 3240,
+        "balconyAreaSqft": 420,
+        "wings": "Sea-Facing West Wing",
+        "rooms": [
+          {
+            "name": "Private Lift Lobby",
+            "dimensions": "10'6\" × 8'4\""
+          },
+          {
+            "name": "Grand Living & Dining Salon",
+            "dimensions": "34'0\" × 18'6\""
+          },
+          {
+            "name": "Primary Ocean Suite",
+            "dimensions": "20'0\" × 16'0\""
+          },
+          {
+            "name": "Cantilevered Sea Deck",
+            "dimensions": "28'0\" × 7'6\""
+          },
+          {
+            "name": "Show & Chef Kitchen",
+            "dimensions": "16'0\" × 12'6\""
+          }
+        ]
+      },
+      {
+        "id": "fp-cel-2",
+        "configurationName": "5 BHK Grand Horizon — Corner Plan",
+        "carpetAreaSqft": 4650,
+        "balconyAreaSqft": 640,
+        "wings": "Full Floor Plate (Half Tower)",
+        "rooms": [
+          {
+            "name": "Gallery Foyer",
+            "dimensions": "14'0\" × 10'0\""
+          },
+          {
+            "name": "Double-Aspect Living Hall",
+            "dimensions": "40'0\" × 20'0\""
+          },
+          {
+            "name": "Primary Suite + Study",
+            "dimensions": "24'0\" × 18'0\""
+          },
+          {
+            "name": "Wrap-Around Horizon Terrace",
+            "dimensions": "42'0\" × 8'0\""
+          }
+        ]
+      }
+    ],
+    "nearbyLandmarks": [
+      {
+        "name": "Bandra-Worli Sea Link",
+        "category": "Transit",
+        "distance": "1.2 km",
+        "driveTime": "4 min",
+        "xPercent": 28,
+        "yPercent": 26
+      },
+      {
+        "name": "Coastal Road Promenade",
+        "category": "Lifestyle",
+        "distance": "0.4 km",
+        "driveTime": "2 min",
+        "xPercent": 18,
+        "yPercent": 48
+      },
+      {
+        "name": "Lower Parel Business District",
+        "category": "Business",
+        "distance": "2.8 km",
+        "driveTime": "9 min",
+        "xPercent": 68,
+        "yPercent": 38
+      },
+      {
+        "name": "Breach Candy & Jaslok Medical",
+        "category": "Healthcare",
+        "distance": "4.1 km",
+        "driveTime": "12 min",
+        "xPercent": 34,
+        "yPercent": 74
+      },
+      {
+        "name": "BKC Financial Centre",
+        "category": "Business",
+        "distance": "9.5 km",
+        "driveTime": "18 min",
+        "xPercent": 78,
+        "yPercent": 18
+      }
+    ]
+  },
+  {
+    "id": "proj-verdant",
+    "slug": "aurevia-verdant",
+    "name": "AUREVIA VERDANT",
+    "subtitle": "Botanical Courtyard Villas & Pavilions",
+    "location": "Sadashivanagar, Bengaluru",
+    "city": "Bengaluru",
+    "status": "completed",
+    "propertyType": "Integrated Estate",
+    "tagline": "Low-rise sandstone pavilions anchored around a mirror-still basalt water court.",
+    "description": "Set beneath mature rain-trees in Sadashivanagar, Aurevia Verdant reimagines urban estate living through quiet horizontal architecture. Four low-rise stone and board-formed concrete wings surround 3.8 acres of native botanical courtyards, private plunge gardens, and shaded colonnades.",
+    "completionYear": 2023,
+    "numBuildings": 4,
+    "numUnits": 96,
+    "constructionProgress": 100,
+    "currentStage": "Completed & Handed Over",
+    "expectedPossession": "Ready to Move",
+    "startingPriceInr": 89000000,
+    "priceDisplay": "₹8.90 Cr onwards (Demo)",
+    "carpetAreaRange": "2,950 – 5,100 sq. ft.",
+    "reraNumber": "DEMO-RERA-KA-VERDANT-004 (Illustrative Only)",
+    "heroImage": "/images/courtyard-estate.jpg",
+    "videoLabel": "Botanical Courtyard Walkthrough — Verdant",
+    "brochureTitle": "Aurevia Verdant — Estate Monograph",
+    "latitude": 13.0068,
+    "longitude": 77.5816,
+    "featured": true,
+    "highlights": [
+      "78% open landscaped sanctuary with zero surface vehicular movement",
+      "Hand-chiselled Dholpur sandstone & board-formed architectural concrete",
+      "Private double-height garden decks with automated misting pergolas",
+      "100% greywater recycling and native canopy preservation program"
+    ],
+    "priceInclusions": [
+      "2 Basement Parking Bays with Dedicated EV Wallbox",
+      "Private Landscaped Courtyard Deck & Automated Misting Pergola",
+      "Hand-Honed Sandstone Verandah & Teak Acoustic Doors",
+      "Custom Culinary Cabinetry & Integrated Appliances",
+      "Solar Water Heating + Rainwater Recharge Grid Connection",
+      "Lifetime Botanical Club & Wellness Sanctuary Access"
+    ],
+    "servicesAndFacilities": [
+      {
+        "category": "Swimming Pool & Aquatics",
+        "items": [
+          "30m Outdoor Ozone-Treated Courtyard Lap Pool",
+          "Heated Basalt Vitality Plunge & Hydrotherapy Court",
+          "Shaded Timber Poolside Reading Pavilions"
+        ]
+      },
+      {
+        "category": "Gym, Fitness & Wellness",
+        "items": [
+          "Garden-Facing Technogym Strength & Endurance Studio",
+          "Open-Air Ayurvedic Forest Yoga & Meditation Pavilion",
+          "Cedar Sauna, Herbal Steam & Holistic Therapy Suites",
+          "1.2 km Canopy-Shaded Jogging & Walking Trail"
+        ]
+      },
+      {
+        "category": "Concierge & Hospitality",
+        "items": [
+          "Estate Concierge & Zero-Traffic Buggy Escort",
+          "Private Botanical Conservatory & Chef’s Table Dining",
+          "Residents’ Library Lounge & Acoustic Work Pods"
+        ]
+      },
+      {
+        "category": "Security & Residence Inclusions",
+        "items": [
+          "24/7 Perimeter Thermal CCTV & Boom-Barrier Access",
+          "Zero-Surface-Traffic Subterranean Arrival Drop-Off",
+          "100% Backup Power & Smart Energy Telemetry"
+        ]
+      }
+    ],
+    "configurations": [
+      {
+        "id": "cfg-ver-1",
+        "name": "3.5 BHK Courtyard Residence",
+        "carpetAreaSqft": 2950,
+        "superBuiltUpSqft": 3890,
+        "startingPriceInr": 89000000,
+        "priceDisplay": "₹8.90 Cr",
+        "facing": "Central Water Court",
+        "availability": "Limited"
+      },
+      {
+        "id": "cfg-ver-2",
+        "name": "4 BHK Garden Duplex",
+        "carpetAreaSqft": 5100,
+        "superBuiltUpSqft": 6420,
+        "startingPriceInr": 148000000,
+        "priceDisplay": "₹14.80 Cr",
+        "facing": "Botanical East Lawn",
+        "availability": "Sold Out"
+      }
+    ],
+    "amenities": [
+      {
+        "id": "am-ver-1",
+        "category": "Architecture",
+        "title": "Black Basalt Reflecting Court",
+        "description": "4,500 sq. ft. serene water pavilion flanked by shaded teak colonnades."
+      },
+      {
+        "id": "am-ver-2",
+        "category": "Wellness",
+        "title": "Ayurvedic Forest Pavilion",
+        "description": "Open-air yoga deck, holistic therapy rooms, and vitality lap pool."
+      },
+      {
+        "id": "am-ver-3",
+        "category": "Sustainability",
+        "title": "Zero-Discharge Microclimate",
+        "description": "Deep recharge wells, native flora, and passive cross-ventilation."
+      }
+    ],
+    "images": [
+      {
+        "id": "img-ver-1",
+        "imageUrl": "/images/courtyard-estate.jpg",
+        "caption": "Golden hour across the central basalt reflecting court",
+        "category": "Exterior"
+      },
+      {
+        "id": "img-ver-2",
+        "imageUrl": "/images/material-studio.jpg",
+        "caption": "Curated sandstone, walnut, and brushed bronze material palette",
+        "category": "Interiors"
+      },
+      {
+        "id": "img-ver-3",
+        "imageUrl": "/images/marble-lobby.jpg",
+        "caption": "Pavilion arrival lounge with warm indirect lighting",
+        "category": "Arrival"
+      },
+      {
+        "id": "img-ver-4",
+        "imageUrl": "/images/spa-sauna.jpg",
+        "caption": "Holistic stone spa and cedar sauna retreat",
+        "category": "Amenities"
+      },
+      {
+        "id": "img-ver-5",
+        "imageUrl": "/images/detail-water-pavilion.jpg",
+        "caption": "Stepped floating basalt stone courtyard walkway",
+        "category": "Exterior"
+      }
+    ],
+    "constructionUpdates": [
+      {
+        "id": "cu-ver-1",
+        "milestoneTitle": "Landscape Maturity & Final Handover",
+        "updateDate": "2023-12-10",
+        "progressPercent": 100,
+        "summary": "All 96 residences delivered; private residents’ club and botanical court active."
+      }
+    ],
+    "floorPlans": [
+      {
+        "id": "fp-ver-1",
+        "configurationName": "3.5 BHK Courtyard Residence",
+        "carpetAreaSqft": 2950,
+        "balconyAreaSqft": 520,
+        "wings": "East & South Garden Wings",
+        "rooms": [
+          {
+            "name": "Verandah Living Pavilion",
+            "dimensions": "30'0\" × 17'6\""
+          },
+          {
+            "name": "Garden Dining Terrace",
+            "dimensions": "18'0\" × 12'0\""
+          },
+          {
+            "name": "Primary Courtyard Suite",
+            "dimensions": "19'0\" × 15'0\""
+          },
+          {
+            "name": "Library / Studio",
+            "dimensions": "13'6\" × 12'0\""
+          }
+        ]
+      }
+    ],
+    "nearbyLandmarks": [
+      {
+        "name": "Sankey Tank Park",
+        "category": "Lifestyle",
+        "distance": "0.6 km",
+        "driveTime": "3 min",
+        "xPercent": 26,
+        "yPercent": 32
+      },
+      {
+        "name": "IISc Campus Greens",
+        "category": "Education",
+        "distance": "1.8 km",
+        "driveTime": "6 min",
+        "xPercent": 54,
+        "yPercent": 22
+      },
+      {
+        "name": "CBD / MG Road",
+        "category": "Business",
+        "distance": "5.8 km",
+        "driveTime": "16 min",
+        "xPercent": 74,
+        "yPercent": 64
+      },
+      {
+        "name": "Kempegowda Intl. Express Link",
+        "category": "Transit",
+        "distance": "3.2 km",
+        "driveTime": "8 min",
+        "xPercent": 66,
+        "yPercent": 18
+      }
+    ]
+  },
+  {
+    "id": "proj-sovereign",
+    "slug": "aurevia-sovereign",
+    "name": "AUREVIA SOVEREIGN",
+    "subtitle": "Bespoke Sky Penthouses & Duplexes",
+    "location": "Pali Hill, Bandra West, Mumbai",
+    "city": "Mumbai",
+    "status": "ongoing",
+    "propertyType": "Luxury Penthouses",
+    "tagline": "One residence per floor. Uninterrupted horizon across Bandra’s canopy and sea.",
+    "description": "Rising gracefully above Pali Hill’s leafy ridge, Aurevia Sovereign is an ultra-low-density 42-storey vertical sanctuary featuring just 36 bespoke sky mansions. Engineered with post-tensioned column-free floor plates and private temperature-controlled wine and art vaults.",
+    "numBuildings": 1,
+    "numUnits": 36,
+    "constructionProgress": 74,
+    "currentStage": "Superstructure Complete — Facade Glazing & MEP Installation",
+    "expectedPossession": "Q4 2027 (Indicative)",
+    "startingPriceInr": 182500000,
+    "priceDisplay": "₹18.25 Cr onwards (Demo)",
+    "carpetAreaRange": "4,100 – 7,850 sq. ft.",
+    "reraNumber": "DEMO-RERA-MH-SOVEREIGN-012 (Illustrative Only)",
+    "heroImage": "/images/penthouse-living.jpg",
+    "videoLabel": "Construction Progress & Penthouse Concept Film",
+    "brochureTitle": "Aurevia Sovereign — Private Allocation Prospectus",
+    "latitude": 19.0607,
+    "longitude": 72.8266,
+    "featured": true,
+    "highlights": [
+      "Single-residence-per-floor privacy with dual dedicated biometric lifts",
+      "Column-free 40-foot glass living frontage overlooking Bandra Bay",
+      "Private temperature-regulated art gallery & cellar vault per home",
+      "Structural steel-composite core engineered for superior acoustic isolation"
+    ],
+    "priceInclusions": [
+      "4 Covered Basement Parking Bays with Dual EV Fast Chargers",
+      "Private Temperature-Controlled Wine & Art Vault Room",
+      "Dual Biometric Passenger & Separate Service Elevators",
+      "Italian Travertine & Smoked Oak Interior Specification Package",
+      "Home Automation, Motorized Draperies & Acoustic Glazing",
+      "Priority Access to Level 40 Observatory Members’ Club"
+    ],
+    "servicesAndFacilities": [
+      {
+        "category": "Swimming Pool & Aquatics",
+        "items": [
+          "Level 40 Observatory Heated Infinity Swimming Pool",
+          "Private Plunge Jacuzzi & Horizon Sunset Deck"
+        ]
+      },
+      {
+        "category": "Gym, Fitness & Wellness",
+        "items": [
+          "Private Boutique Gym with Sea-Facing Cardio Decks",
+          "Reformer Pilates Studio & Infrared Recovery Lounge",
+          "Private Basalt Spa Suite with Sauna & Ice Plunge"
+        ]
+      },
+      {
+        "category": "Concierge & Hospitality",
+        "items": [
+          "24/7 Butler-Trained Estate Desk & Valet Arrival",
+          "Rooftop Sunset Cocktail Bar & Sommelier Conservatory",
+          "Executive Boardroom & Private Tasting Salon"
+        ]
+      },
+      {
+        "category": "Security & Residence Inclusions",
+        "items": [
+          "Single-Residence-Per-Floor Biometric Lift Lockout",
+          "Dedicated Service Core for Staff & Deliveries",
+          "100% Redundant Power & MERV-14 Fresh Air System"
+        ]
+      }
+    ],
+    "configurations": [
+      {
+        "id": "cfg-sov-1",
+        "name": "4 BHK Full-Floor Sky Mansion",
+        "carpetAreaSqft": 4100,
+        "superBuiltUpSqft": 5540,
+        "startingPriceInr": 182500000,
+        "priceDisplay": "₹18.25 Cr",
+        "facing": "360° Pali Hill & Sea",
+        "availability": "Available"
+      },
+      {
+        "id": "cfg-sov-2",
+        "name": "6 BHK Duplex Sky Villa",
+        "carpetAreaSqft": 7850,
+        "superBuiltUpSqft": 10400,
+        "startingPriceInr": 385000000,
+        "priceDisplay": "₹38.50 Cr",
+        "facing": "Panoramic Crown",
+        "availability": "Limited"
+      }
+    ],
+    "amenities": [
+      {
+        "id": "am-sov-1",
+        "category": "Concierge",
+        "title": "Private Members’ Conservatory",
+        "description": "Sommelier cellar, cigar terrace, and executive boardroom salon."
+      },
+      {
+        "id": "am-sov-2",
+        "category": "Sky Club",
+        "title": "Level 40 Observatory Lounge",
+        "description": "Private stargazing deck and heated vitality pool for 36 families."
+      },
+      {
+        "id": "am-sov-3",
+        "category": "Sustainability",
+        "title": "Triple-Glazed Low-E Envelope",
+        "description": "42% solar heat rejection with whisper-quiet acoustic rating."
+      }
+    ],
+    "images": [
+      {
+        "id": "img-sov-1",
+        "imageUrl": "/images/penthouse-living.jpg",
+        "caption": "Living salon concept overlooking Bandra coastline at dusk",
+        "category": "Interiors"
+      },
+      {
+        "id": "img-sov-2",
+        "imageUrl": "/images/sky-infinity-pool.jpg",
+        "caption": "Level 40 Sky Pool deck visualization",
+        "category": "Amenities"
+      },
+      {
+        "id": "img-sov-3",
+        "imageUrl": "/images/material-studio.jpg",
+        "caption": "Bespoke Italian limestone and brushed bronze specification suite",
+        "category": "Interiors"
+      },
+      {
+        "id": "img-sov-4",
+        "imageUrl": "/images/rooftop-lounge.jpg",
+        "caption": "Level 40 Members’ Rooftop Sky Lounge & Sunset Terrace",
+        "category": "Amenities"
+      },
+      {
+        "id": "img-sov-5",
+        "imageUrl": "/images/detail-skyline-terrace.jpg",
+        "caption": "Panoramic floor-to-ceiling dusk glazing from the Sky Salon",
+        "category": "Interiors"
+      }
+    ],
+    "constructionUpdates": [
+      {
+        "id": "cu-sov-1",
+        "milestoneTitle": "Curtain Wall Glazing Reaches Level 32",
+        "updateDate": "2026-11-12",
+        "progressPercent": 74,
+        "summary": "Unitized triple-glazed facade installed up to Level 32; interior MEP risers at 85%.",
+        "imageUrl": "/images/hero-skyscraper.jpg"
+      },
+      {
+        "id": "cu-sov-2",
+        "milestoneTitle": "Tower Top-Out Milestone Achieved",
+        "updateDate": "2026-06-28",
+        "progressPercent": 60,
+        "summary": "42nd-storey structural concrete pour completed ahead of baseline schedule."
+      },
+      {
+        "id": "cu-sov-3",
+        "milestoneTitle": "Deep Pile Foundation & 4-Level Basement",
+        "updateDate": "2025-09-14",
+        "progressPercent": 28,
+        "summary": "Diaphragm wall and podium transfer slab completed with ultrasonic testing."
+      }
+    ],
+    "floorPlans": [
+      {
+        "id": "fp-sov-1",
+        "configurationName": "4 BHK Full-Floor Sky Mansion",
+        "carpetAreaSqft": 4100,
+        "balconyAreaSqft": 580,
+        "wings": "Full 360° Tower Plate",
+        "rooms": [
+          {
+            "name": "Biometric Arrival Vestibule",
+            "dimensions": "12'0\" × 9'6\""
+          },
+          {
+            "name": "Column-Free Sea Salon",
+            "dimensions": "38'0\" × 21'0\""
+          },
+          {
+            "name": "Primary Ridge Suite",
+            "dimensions": "22'0\" × 17'0\""
+          },
+          {
+            "name": "Private Wine & Art Vault",
+            "dimensions": "11'0\" × 9'0\""
+          }
+        ]
+      }
+    ],
+    "nearbyLandmarks": [
+      {
+        "name": "Carter Road Waterfront",
+        "category": "Lifestyle",
+        "distance": "0.8 km",
+        "driveTime": "3 min",
+        "xPercent": 22,
+        "yPercent": 42
+      },
+      {
+        "name": "Bandra-Worli Sea Link",
+        "category": "Transit",
+        "distance": "2.9 km",
+        "driveTime": "7 min",
+        "xPercent": 44,
+        "yPercent": 78
+      },
+      {
+        "name": "BKC Diplomatic & Finance Hub",
+        "category": "Business",
+        "distance": "5.4 km",
+        "driveTime": "14 min",
+        "xPercent": 80,
+        "yPercent": 45
+      },
+      {
+        "name": "Lilavati Hospital",
+        "category": "Healthcare",
+        "distance": "2.4 km",
+        "driveTime": "8 min",
+        "xPercent": 48,
+        "yPercent": 62
+      }
+    ]
+  },
+  {
+    "id": "proj-monolith",
+    "slug": "aurevia-monolith",
+    "name": "AUREVIA MONOLITH",
+    "subtitle": "Grade-A Commercial Headquarters",
+    "location": "Golf Course Road Corridor, Gurugram",
+    "city": "Gurugram",
+    "status": "ongoing",
+    "propertyType": "Commercial Tower",
+    "tagline": "A diagrid bronze-and-glass monolith crafted for global institutional headquarters.",
+    "description": "Designed for Fortune-class enterprises and family offices, Aurevia Monolith delivers 1.1 million sq. ft. of column-free Grade-A commercial floor plates, an 80-foot sculptural atrium, smart destination-dispatch lifts, and net-zero-ready building telemetry.",
+    "numBuildings": 1,
+    "numUnits": 42,
+    "constructionProgress": 56,
+    "currentStage": "Exoskeleton Steel Erection & Atrium Facade Glazing",
+    "expectedPossession": "Q2 2028 (Indicative)",
+    "startingPriceInr": 114000000,
+    "priceDisplay": "₹11.40 Cr per Executive Wing (Demo)",
+    "carpetAreaRange": "5,400 – 28,000 sq. ft.",
+    "reraNumber": "DEMO-RERA-HR-MONOLITH-029 (Illustrative Only)",
+    "heroImage": "/images/commercial-atrium.jpg",
+    "videoLabel": "Monolith Diagrid Engineering Reel",
+    "brochureTitle": "Aurevia Monolith — Corporate Leasing & Acquisition Dossier",
+    "latitude": 28.4426,
+    "longitude": 77.0972,
+    "featured": true,
+    "highlights": [
+      "4.2-meter slab-to-slab ceiling height with raised access acoustic flooring",
+      "Champagne-bronze structural diagrid permitting 16-meter column-free spans",
+      "MERV-14 hospital-grade air filtration & automated daylight harvesting",
+      "Private helipad readiness & VIP executive underground arrival drop-off"
+    ],
+    "priceInclusions": [
+      "Dedicated Executive Basement Parking Bays (1:600 sq. ft. ratio) + EV Grid",
+      "Warm-Shell Grade-A Plate with Raised Acoustic Access Flooring",
+      "Chilled-Water HVAC & MERV-14 Fresh Air Distribution",
+      "Destination-Dispatch High-Speed Smart Elevator Integration",
+      "Access to 240-Seat Townhall Auditorium & Executive Sky Lounge"
+    ],
+    "servicesAndFacilities": [
+      {
+        "category": "Swimming Pool & Aquatics",
+        "items": [
+          "Executive Athletic Club 20m Heated Indoor Lap Pool",
+          "Recovery Hydro-Spa & Steam Lockers for C-Suite Members"
+        ]
+      },
+      {
+        "category": "Gym, Fitness & Wellness",
+        "items": [
+          "8,500 sq. ft. Corporate Athletic & Performance Gym",
+          "Executive Stretching, Ergonomic Mobility & Yoga Studio",
+          "On-Site Wellness Clinic & Oxygen Recovery Pods"
+        ]
+      },
+      {
+        "category": "Concierge & Hospitality",
+        "items": [
+          "80-Foot Travertine Atrium & Diplomatic Reception Desk",
+          "Rooftop Executive Dining Club & Sunset Terrace Lounge",
+          "240-Seat Global Broadcast Auditorium & Boardrooms"
+        ]
+      },
+      {
+        "category": "Security & Residence Inclusions",
+        "items": [
+          "Biometric Turnstiles, Baggage Scanners & VIP Drop-Off",
+          "100% N+1 Redundant Power & Dual Telecom Fiber Risers",
+          "LEED Platinum Target Smart Energy Telemetry"
+        ]
+      }
+    ],
+    "configurations": [
+      {
+        "id": "cfg-mon-1",
+        "name": "Quarter-Plate Executive Suite",
+        "carpetAreaSqft": 5400,
+        "superBuiltUpSqft": 7200,
+        "startingPriceInr": 114000000,
+        "priceDisplay": "₹11.40 Cr",
+        "facing": "Landscaped Plaza North",
+        "availability": "Available"
+      },
+      {
+        "id": "cfg-mon-2",
+        "name": "Full-Floor Flagship Headquarters",
+        "carpetAreaSqft": 24500,
+        "superBuiltUpSqft": 32000,
+        "startingPriceInr": 495000000,
+        "priceDisplay": "₹49.50 Cr",
+        "facing": "360° Aravalli & Skyline",
+        "availability": "Available"
+      }
+    ],
+    "amenities": [
+      {
+        "id": "am-mon-1",
+        "category": "Architecture",
+        "title": "80-Foot Sculptural Atrium",
+        "description": "Grand corporate arrival court with travertine amphitheater."
+      },
+      {
+        "id": "am-mon-2",
+        "category": "Concierge",
+        "title": "Auditorium & Executive Townhall",
+        "description": "240-seat acoustically engineered global conference hall."
+      },
+      {
+        "id": "am-mon-3",
+        "category": "Sustainability",
+        "title": "LEED Platinum Target Telemetry",
+        "description": "AI-driven chiller optimization and 100% EV-ready parking bays."
+      }
+    ],
+    "images": [
+      {
+        "id": "img-mon-1",
+        "imageUrl": "/images/commercial-atrium.jpg",
+        "caption": "Golden-hour facade featuring champagne-bronze diagrid exoskeleton",
+        "category": "Exterior"
+      },
+      {
+        "id": "img-mon-2",
+        "imageUrl": "/images/marble-lobby.jpg",
+        "caption": "Executive arrival hall with acoustic stone paneling",
+        "category": "Arrival"
+      },
+      {
+        "id": "img-mon-3",
+        "imageUrl": "/images/rooftop-lounge.jpg",
+        "caption": "Executive rooftop dining terrace and client lounge",
+        "category": "Amenities"
+      },
+      {
+        "id": "img-mon-4",
+        "imageUrl": "/images/detail-travertine-desk.jpg",
+        "caption": "Sculptural travertine concierge desk in the main atrium",
+        "category": "Arrival"
+      }
+    ],
+    "constructionUpdates": [
+      {
+        "id": "cu-mon-1",
+        "milestoneTitle": "Diagrid Node Assembly at Level 19",
+        "updateDate": "2026-10-30",
+        "progressPercent": 56,
+        "summary": "Structural steel diagrid nodes erected through Level 19; plaza podium waterproofed.",
+        "imageUrl": "/images/commercial-atrium.jpg"
+      },
+      {
+        "id": "cu-mon-2",
+        "milestoneTitle": "Core & Podium Substructure Complete",
+        "updateDate": "2026-03-18",
+        "progressPercent": 34,
+        "summary": "Triple basement parking decks and central shear core completed."
+      }
+    ],
+    "floorPlans": [
+      {
+        "id": "fp-mon-1",
+        "configurationName": "Full-Floor Flagship Headquarters",
+        "carpetAreaSqft": 24500,
+        "balconyAreaSqft": 1400,
+        "wings": "Column-Free Perimeter Ring",
+        "rooms": [
+          {
+            "name": "Executive Reception & Gallery",
+            "dimensions": "48'0\" × 24'0\""
+          },
+          {
+            "name": "C-Suite Corner Wing",
+            "dimensions": "60'0\" × 32'0\""
+          },
+          {
+            "name": "Open Collaborative Studio",
+            "dimensions": "120'0\" × 42'0\""
+          },
+          {
+            "name": "Sky Breakout Terrace",
+            "dimensions": "45'0\" × 14'0\""
+          }
+        ]
+      }
+    ],
+    "nearbyLandmarks": [
+      {
+        "name": "Rapid Metro Station",
+        "category": "Transit",
+        "distance": "0.3 km",
+        "driveTime": "2 min",
+        "xPercent": 32,
+        "yPercent": 40
+      },
+      {
+        "name": "Cyber Hub Dining Promenade",
+        "category": "Lifestyle",
+        "distance": "1.1 km",
+        "driveTime": "4 min",
+        "xPercent": 60,
+        "yPercent": 34
+      },
+      {
+        "name": "IGI International Airport T3",
+        "category": "Transit",
+        "distance": "14.2 km",
+        "driveTime": "20 min",
+        "xPercent": 84,
+        "yPercent": 18
+      },
+      {
+        "name": "Medanta Medicity",
+        "category": "Healthcare",
+        "distance": "6.8 km",
+        "driveTime": "15 min",
+        "xPercent": 25,
+        "yPercent": 76
+      }
+    ]
+  },
+  {
+    "id": "proj-horizon",
+    "slug": "aurevia-horizon",
+    "name": "AUREVIA HORIZON",
+    "subtitle": "Connected Sky-Bridge Waterfront Towers",
+    "location": "Marine Drive Promenade, Kochi",
+    "city": "Kochi",
+    "status": "upcoming",
+    "propertyType": "Sky Residences",
+    "tagline": "Twin waterfront towers linked by a suspended sky-botanical bridge 380 feet in the air.",
+    "description": "Currently in advanced design curation, Aurevia Horizon introduces Kochi’s first twin residential towers united by a cantilevered tropical sky-bridge club. Designed for global diaspora families and discerning investors seeking uninterrupted backwater vistas.",
+    "numBuildings": 2,
+    "numUnits": 112,
+    "constructionProgress": 12,
+    "currentStage": "Concept Design & Pre-Launch Priority Registration",
+    "expectedLaunch": "Q3 2027 (Proposed)",
+    "expectedPossession": "2031 (Indicative)",
+    "startingPriceInr": 76000000,
+    "priceDisplay": "₹7.60 Cr onwards (Indicative Demo)",
+    "carpetAreaRange": "2,680 – 4,900 sq. ft.",
+    "reraNumber": "PRE-LAUNCH CONCEPT — NOT YET REGISTERED (Demo)",
+    "heroImage": "/images/upcoming-towers.jpg",
+    "videoLabel": "Sky-Bridge Architectural Concept Preview",
+    "brochureTitle": "Aurevia Horizon — Pre-Launch Concept Brief",
+    "latitude": 9.9788,
+    "longitude": 76.2756,
+    "featured": false,
+    "highlights": [
+      "Iconic 32nd-level suspended Sky-Bridge featuring botanical promenade & infinity lap pool",
+      "Marine-grade anodized champagne bronze louvers engineered for coastal resilience",
+      "Private yacht jetty access & waterside arrival pavilion (Proposed)",
+      "Priority allocation access for early interest registrants"
+    ],
+    "priceInclusions": [
+      "2 Covered Parking Bays with Marine-Grade EV Charging Readiness",
+      "Double-Glazed Coastal Storm-Rated Hurricane Balcony Sliders",
+      "Honed Natural Stone Flooring & Moisture-Resistant Teak Millwork",
+      "Priority Membership to the 32nd-Floor Sky-Bridge Club",
+      "Smart Home Climate, Lighting & Security Control Suite"
+    ],
+    "servicesAndFacilities": [
+      {
+        "category": "Swimming Pool & Aquatics",
+        "items": [
+          "32nd-Level Sky-Bridge Suspended Infinity Swimming Pool",
+          "Waterfront Lagoon Deck & Kids’ Aqua Zone"
+        ]
+      },
+      {
+        "category": "Gym, Fitness & Wellness",
+        "items": [
+          "Backwater-Facing Sky Gymnasium & Rowing Studio",
+          "Ayurvedic Thermal Spa, Cedar Sauna & Steam Pavilion",
+          "Sunset Waterfront Yoga Lawn"
+        ]
+      },
+      {
+        "category": "Concierge & Hospitality",
+        "items": [
+          "Private Marina Jetty Concierge & Yacht Charter Desk",
+          "Sky-Bridge Sunset Lounge & Private Dining Deck",
+          "Guest Suites for Visiting Family & Guests"
+        ]
+      },
+      {
+        "category": "Security & Residence Inclusions",
+        "items": [
+          "24/7 Waterfront Security, Biometric Lifts & CCTV",
+          "Salt-Mist Resistant Anodized Bronze Louvers",
+          "100% Power Backup & Rainwater Recycling"
+        ]
+      }
+    ],
+    "configurations": [
+      {
+        "id": "cfg-hor-1",
+        "name": "3 BHK Backwater Suite (Proposed)",
+        "carpetAreaSqft": 2680,
+        "superBuiltUpSqft": 3560,
+        "startingPriceInr": 76000000,
+        "priceDisplay": "₹7.60 Cr (Est.)",
+        "facing": "Harbour Sunset West",
+        "availability": "Pre-Launch"
+      },
+      {
+        "id": "cfg-hor-2",
+        "name": "4 BHK Sky-Bridge Residence (Proposed)",
+        "carpetAreaSqft": 3980,
+        "superBuiltUpSqft": 5250,
+        "startingPriceInr": 118000000,
+        "priceDisplay": "₹11.80 Cr (Est.)",
+        "facing": "Dual Harbour & Lagoon",
+        "availability": "Pre-Launch"
+      }
+    ],
+    "amenities": [
+      {
+        "id": "am-hor-1",
+        "category": "Sky Club",
+        "title": "Suspended Botanical Sky-Bridge",
+        "description": "220-foot glass and garden bridge uniting East and West towers."
+      },
+      {
+        "id": "am-hor-2",
+        "category": "Concierge",
+        "title": "Waterfront Yacht Lounge",
+        "description": "Private marina concierge and sunset waterfront deck."
+      }
+    ],
+    "images": [
+      {
+        "id": "img-hor-1",
+        "imageUrl": "/images/upcoming-towers.jpg",
+        "caption": "Twin towers linked by suspended sky-garden bridge at dusk",
+        "category": "Exterior"
+      },
+      {
+        "id": "img-hor-2",
+        "imageUrl": "/images/sky-infinity-pool.jpg",
+        "caption": "Infinity horizon deck concept",
+        "category": "Amenities"
+      },
+      {
+        "id": "img-hor-3",
+        "imageUrl": "/images/detail-pool-cabana.jpg",
+        "caption": "Twilight poolside lounge deck on the suspended bridge",
+        "category": "Amenities"
+      },
+      {
+        "id": "img-hor-4",
+        "imageUrl": "/images/rooftop-lounge.jpg",
+        "caption": "Sky-bridge sunset dining and firepit terrace",
+        "category": "Amenities"
+      }
+    ],
+    "constructionUpdates": [
+      {
+        "id": "cu-hor-1",
+        "milestoneTitle": "Masterplanning & Wind-Tunnel Testing",
+        "updateDate": "2026-11-01",
+        "progressPercent": 12,
+        "summary": "Architectural facade wind modeling and coastal geotechnical surveys underway."
+      }
+    ],
+    "floorPlans": [
+      {
+        "id": "fp-hor-1",
+        "configurationName": "3 BHK Backwater Suite (Concept)",
+        "carpetAreaSqft": 2680,
+        "balconyAreaSqft": 390,
+        "wings": "Harbour West Elevation",
+        "rooms": [
+          {
+            "name": "Sea-View Living Room",
+            "dimensions": "28'0\" × 16'6\""
+          },
+          {
+            "name": "Harbour Deck",
+            "dimensions": "26'0\" × 7'0\""
+          },
+          {
+            "name": "Primary Sunset Suite",
+            "dimensions": "18'6\" × 15'0\""
+          }
+        ]
+      }
+    ],
+    "nearbyLandmarks": [
+      {
+        "name": "Marine Drive Jetty",
+        "category": "Transit",
+        "distance": "0.3 km",
+        "driveTime": "2 min",
+        "xPercent": 20,
+        "yPercent": 48
+      },
+      {
+        "name": "Bolgatty Island Marina",
+        "category": "Lifestyle",
+        "distance": "2.4 km",
+        "driveTime": "8 min",
+        "xPercent": 54,
+        "yPercent": 28
+      },
+      {
+        "name": "Cochin Intl. Airport",
+        "category": "Transit",
+        "distance": "28.0 km",
+        "driveTime": "42 min",
+        "xPercent": 84,
+        "yPercent": 20
+      }
+    ]
+  },
+  {
+    "id": "proj-atelier",
+    "slug": "aurevia-atelier",
+    "name": "AUREVIA ATELIER",
+    "subtitle": "Ultra-Low Density Sky Mansions",
+    "location": "Jubilee Hills, Hyderabad",
+    "city": "Hyderabad",
+    "status": "upcoming",
+    "propertyType": "Luxury Penthouses",
+    "tagline": "28 bespoke cantilevered mansions sculpted into Jubilee Hills granite terrain.",
+    "description": "Conceived as private architectural ateliers rather than apartments, Aurevia Atelier steps along Jubilee Hills’ natural granite contours. Each home spans an entire wing with private lap pools, double-height dining courts, and gallery-grade natural lighting.",
+    "numBuildings": 2,
+    "numUnits": 28,
+    "constructionProgress": 8,
+    "currentStage": "Architectural Curation & Private Preview Waitlist",
+    "expectedLaunch": "Q1 2028 (Proposed)",
+    "expectedPossession": "2031 (Indicative)",
+    "startingPriceInr": 158000000,
+    "priceDisplay": "₹15.80 Cr onwards (Indicative Demo)",
+    "carpetAreaRange": "5,200 – 8,400 sq. ft.",
+    "reraNumber": "PRE-LAUNCH CONCEPT — NOT YET REGISTERED (Demo)",
+    "heroImage": "/images/material-studio.jpg",
+    "videoLabel": "Materiality & Contour Concept Study",
+    "brochureTitle": "Aurevia Atelier — Architectural Preview Lookbook",
+    "latitude": 17.4318,
+    "longitude": 78.4071,
+    "featured": false,
+    "highlights": [
+      "Private cantilevered plunge pool on every residence terrace",
+      "Bespoke interior material curation with Italian travertine & smoked oak",
+      "Granite ridge preservation integrated into lower arrival galleries",
+      "Invitation-only priority preview registration now open"
+    ],
+    "priceInclusions": [
+      "4 Dedicated Underground Garage Bays with EV Chargers",
+      "Private Heated Terrace Plunge Pool Included Per Residence",
+      "Curated Travertine, Smoked Oak & Architectural Bronze Package",
+      "Dedicated Private Lift Foyer & Staff Service Access",
+      "Gallery-Grade Track Lighting & Acoustic Wall Insulation"
+    ],
+    "servicesAndFacilities": [
+      {
+        "category": "Swimming Pool & Aquatics",
+        "items": [
+          "Private Cantilevered Terrace Plunge Pool per Sky Mansion",
+          "25m Clubhouse Heated Stone Lap Pool"
+        ]
+      },
+      {
+        "category": "Gym, Fitness & Wellness",
+        "items": [
+          "Private Strength, Pilates & Conditioning Atelier Gym",
+          "Granite Ridge Thermal Bath, Cedar Sauna & Steam Sanctuary"
+        ]
+      },
+      {
+        "category": "Concierge & Hospitality",
+        "items": [
+          "Private Art Exhibition Corridor & Sculpture Garden",
+          "24/7 Estate Concierge, Valet & Private Dining Salon"
+        ]
+      },
+      {
+        "category": "Security & Residence Inclusions",
+        "items": [
+          "Biometric Residence Access & 24/7 Estate Security",
+          "Acoustic Triple Glazing & MERV-14 Air Filtration"
+        ]
+      }
+    ],
+    "configurations": [
+      {
+        "id": "cfg-ate-1",
+        "name": "4 BHK Sky Atelier (Proposed)",
+        "carpetAreaSqft": 5200,
+        "superBuiltUpSqft": 6850,
+        "startingPriceInr": 158000000,
+        "priceDisplay": "₹15.80 Cr (Est.)",
+        "facing": "KBR Park Panorama",
+        "availability": "Pre-Launch"
+      }
+    ],
+    "amenities": [
+      {
+        "id": "am-ate-1",
+        "category": "Architecture",
+        "title": "Private Art & Sculpture Gallery",
+        "description": "Curated subterranean exhibition corridor for residents."
+      },
+      {
+        "id": "am-ate-2",
+        "category": "Wellness",
+        "title": "Granite Ridge Spa Sanctuary",
+        "description": "Thermal baths carved beside natural Deccan granite boulders."
+      }
+    ],
+    "images": [
+      {
+        "id": "img-ate-1",
+        "imageUrl": "/images/material-studio.jpg",
+        "caption": "Honed travertine, smoked oak, and bronze materiality board",
+        "category": "Interiors"
+      },
+      {
+        "id": "img-ate-2",
+        "imageUrl": "/images/courtyard-estate.jpg",
+        "caption": "Stepped stone garden court inspiration",
+        "category": "Exterior"
+      },
+      {
+        "id": "img-ate-3",
+        "imageUrl": "/images/spa-sauna.jpg",
+        "caption": "Granite ridge basalt thermal spa and cedar sauna concept",
+        "category": "Amenities"
+      },
+      {
+        "id": "img-ate-4",
+        "imageUrl": "/images/penthouse-living.jpg",
+        "caption": "Double-height gallery living volume concept",
+        "category": "Interiors"
+      }
+    ],
+    "constructionUpdates": [
+      {
+        "id": "cu-ate-1",
+        "milestoneTitle": "Topographical Granite Survey & Concept Lock",
+        "updateDate": "2026-11-20",
+        "progressPercent": 8,
+        "summary": "3D LiDAR contour mapping completed to preserve natural boulder formations."
+      }
+    ],
+    "floorPlans": [
+      {
+        "id": "fp-ate-1",
+        "configurationName": "4 BHK Sky Atelier (Concept)",
+        "carpetAreaSqft": 5200,
+        "balconyAreaSqft": 920,
+        "wings": "KBR Forest Facing",
+        "rooms": [
+          {
+            "name": "Double-Height Atelier Salon",
+            "dimensions": "36'0\" × 22'0\""
+          },
+          {
+            "name": "Private Pool Verandah",
+            "dimensions": "34'0\" × 12'0\""
+          },
+          {
+            "name": "Primary Sanctuary",
+            "dimensions": "24'0\" × 18'0\""
+          }
+        ]
+      }
+    ],
+    "nearbyLandmarks": [
+      {
+        "name": "KBR National Park",
+        "category": "Lifestyle",
+        "distance": "0.5 km",
+        "driveTime": "2 min",
+        "xPercent": 30,
+        "yPercent": 40
+      },
+      {
+        "name": "HITEC Financial District",
+        "category": "Business",
+        "distance": "6.2 km",
+        "driveTime": "14 min",
+        "xPercent": 76,
+        "yPercent": 36
+      },
+      {
+        "name": "Apollo Jubilee Hills",
+        "category": "Healthcare",
+        "distance": "1.9 km",
+        "driveTime": "6 min",
+        "xPercent": 52,
+        "yPercent": 68
+      }
+    ]
+  }
+]
