@@ -10,6 +10,28 @@ declare global {
   }
 }
 
+export function trackPageView(pagePath: string): void {
+  if (typeof window === 'undefined') return;
+  const pageTitle = document.title;
+  const pageLocation = window.location.href;
+
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({
+    event: 'page_view',
+    page_path: pagePath,
+    page_location: pageLocation,
+    page_title: pageTitle,
+  });
+
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', 'page_view', {
+      page_path: pagePath,
+      page_location: pageLocation,
+      page_title: pageTitle,
+    });
+  }
+}
+
 export function trackEvent(
   eventName: string,
   category: string,

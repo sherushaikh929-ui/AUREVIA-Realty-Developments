@@ -6,6 +6,7 @@ import { Footer } from './components/layout/Footer';
 import { AureviaLoadingCurtain } from './components/motion/MotionPrimitives';
 import { WhatsAppConcierge } from './components/common/WhatsAppConcierge';
 import { HomePage } from './pages/HomePage';
+import { trackPageView } from './utils/analytics';
 
 // Route-level code splitting for fast initial bundle
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
@@ -49,10 +50,14 @@ const AdminDashboardPage = lazy(() =>
 );
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-  }, [pathname]);
+    const timer = window.setTimeout(() => {
+      trackPageView(`${pathname}${search}`);
+    }, 60);
+    return () => window.clearTimeout(timer);
+  }, [pathname, search]);
   return null;
 }
 
