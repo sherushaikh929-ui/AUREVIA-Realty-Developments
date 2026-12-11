@@ -10,6 +10,8 @@ declare global {
   }
 }
 
+let isFirstPageLoad = true;
+
 export function trackPageView(pagePath: string): void {
   if (typeof window === 'undefined') return;
   const pageTitle = document.title;
@@ -29,7 +31,19 @@ export function trackPageView(pagePath: string): void {
       page_location: pageLocation,
       page_title: pageTitle,
     });
+
+    // index.html fires the initial Page view (3) conversion on first load;
+    // subsequent SPA route navigations fire it here for every page transition.
+    if (!isFirstPageLoad) {
+      window.gtag('event', 'conversion', {
+        send_to: 'AW-18615397527/EPutCMm9nsodEJfZwaxF',
+        value: 1.0,
+        currency: 'INR',
+      });
+    }
   }
+
+  isFirstPageLoad = false;
 }
 
 export function trackEvent(
