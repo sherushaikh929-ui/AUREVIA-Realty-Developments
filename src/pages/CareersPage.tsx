@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Briefcase, CheckCircle2, MapPin, X } from 'lucide-react';
+import { Briefcase, MapPin, X } from 'lucide-react';
 import {
   PageShell,
   RevealBlock,
@@ -8,6 +8,7 @@ import {
 } from '../components/motion/MotionPrimitives';
 import { EASE_LUXURY } from '../components/motion/constants';
 import { SEOHead } from '../components/common/SEOHead';
+import { SubmissionConfirmation } from '../components/common/SubmissionConfirmation';
 import { dataService } from '../services/dataService';
 import { isValidEmail } from '../utils/formatters';
 
@@ -186,21 +187,16 @@ export function CareersPage() {
               </button>
 
               {submitted ? (
-                <div className="py-6 text-center">
-                  <CheckCircle2 className="mx-auto h-12 w-12 text-[#C8A96E]" />
-                  <h3 className="mt-4 font-serif text-3xl text-[#F5F1E8]">Application Logged</h3>
-                  <p className="mt-2 text-sm text-[#A5A5A5]">
-                    Thank you, {name}. Your demonstration interest for{' '}
-                    <span className="text-[#F5F1E8]">{selectedRole.title}</span> has been recorded.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedRole(null)}
-                    className="mt-6 bg-[#C8A96E] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#101216]"
-                  >
-                    Close
-                  </button>
-                </div>
+                <SubmissionConfirmation
+                  compact
+                  eyebrow="Talent & Practice • Application Logged"
+                  title={`Thank You for Applying, ${name}`}
+                  subtitle={`We have received your application for ${selectedRole.title}.`}
+                  referenceId={`CAR-${selectedRole.id.toUpperCase()}`}
+                  advisoryNote="Our studio leadership and talent team review every dossier carefully and will contact shortlisted candidates directly."
+                  onReset={() => setSelectedRole(null)}
+                  resetLabel="Close Window"
+                />
               ) : (
                 <>
                   <p className="text-[10px] uppercase tracking-[0.24em] text-[#C8A96E]">

@@ -1,8 +1,9 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { CheckCircle2, MessageCircle, Send, X } from 'lucide-react';
+import { MessageCircle, Send, X } from 'lucide-react';
 import { EASE_LUXURY } from '../motion/constants';
+import { SubmissionConfirmation } from './SubmissionConfirmation';
 import { dataService } from '../../services/dataService';
 import { isValidEmail, isValidIndianMobile, normalizeIndianMobile } from '../../utils/formatters';
 import { trackEvent } from '../../utils/analytics';
@@ -126,24 +127,19 @@ export function WhatsAppConcierge() {
 
             {mode === 'message' ? (
               referenceId ? (
-                <div className="py-6 text-center">
-                  <CheckCircle2 className="mx-auto h-10 w-10 text-[#C8A96E]" />
-                  <p className="mt-3 font-serif text-xl text-[#F5F1E8]">Message Delivered</p>
-                  <p className="mt-1.5 text-xs text-[#A5A5A5]">
-                    Reference <span className="font-mono text-[#F5F1E8]">{referenceId}</span> has
-                    been saved for our advisory team.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setReferenceId(null);
-                      setQuickMessage('');
-                    }}
-                    className="mt-4 border border-[#C8A96E]/50 px-4 py-1.5 text-[10px] uppercase tracking-[0.18em] text-[#C8A96E]"
-                  >
-                    Send Another
-                  </button>
-                </div>
+                <SubmissionConfirmation
+                  compact
+                  eyebrow="Concierge • Delivered"
+                  title="Message Received — Thank You"
+                  subtitle="We have received your inquiry."
+                  referenceId={referenceId}
+                  advisoryNote="Our Private Client Advisory desk will connect with you shortly."
+                  onReset={() => {
+                    setReferenceId(null);
+                    setQuickMessage('');
+                  }}
+                  resetLabel="Send Another Message"
+                />
               ) : (
                 <form onSubmit={handleDirectSubmit} className="mt-3 space-y-2.5">
                   <input

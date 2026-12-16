@@ -20,6 +20,7 @@ import {
   Waves,
   X,
 } from 'lucide-react';
+import { SubmissionConfirmation } from '../components/common/SubmissionConfirmation';
 import { dataService } from '../services/dataService';
 import type { Project } from '../types';
 import {
@@ -701,17 +702,20 @@ export function ProjectDetailPage() {
 
             <div className="border border-[#C8A96E]/30 bg-[#101216] p-7 sm:p-9 lg:col-span-7">
               {visitRef ? (
-                <div className="py-10 text-center">
-                  <CheckCircle2 className="mx-auto h-12 w-12 text-[#C8A96E]" />
-                  <h3 className="mt-4 font-serif text-3xl text-[#F5F1E8]">
-                    Site Visit Request Logged
-                  </h3>
-                  <p className="mt-2 text-sm text-[#A5A5A5]">
-                    Confirmation reference <span className="font-mono text-[#F5F1E8]">{visitRef}</span>{' '}
-                    for {visitDate} ({visitSlot}). Our concierge will confirm chauffeur &amp; lounge
-                    arrangements.
-                  </p>
-                </div>
+                <SubmissionConfirmation
+                  compact
+                  eyebrow="Private Viewing Scheduled"
+                  title="We Have Received Your Site Visit Request"
+                  subtitle={`Thank you, ${visitorName}. Your private walkthrough request for ${project.name} is logged.`}
+                  referenceId={visitRef}
+                  advisoryNote="Our gallery concierge will reach out shortly to confirm your slot, private parking/chauffeur arrival, and materiality lounge briefing."
+                  details={[
+                    { label: 'Preferred Schedule', value: `${visitDate} • ${visitSlot}` },
+                    { label: 'Guests', value: `${guests} Guest${guests > 1 ? 's' : ''}` },
+                  ]}
+                  onReset={() => setVisitRef(null)}
+                  resetLabel="Modify / Request Another Slot"
+                />
               ) : (
                 <form onSubmit={handleSiteVisitSubmit} className="space-y-4">
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

@@ -1,11 +1,12 @@
 import { useState, type FormEvent } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { CheckCircle2, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import type { Project } from '../../types';
 import { dataService } from '../../services/dataService';
 import { isValidEmail, isValidIndianMobile, normalizeIndianMobile } from '../../utils/formatters';
 import { trackEvent } from '../../utils/analytics';
 import { EASE_LUXURY } from '../motion/constants';
+import { SubmissionConfirmation } from '../common/SubmissionConfirmation';
 
 interface EarlyInterestModalProps {
   project: Project | null;
@@ -104,25 +105,16 @@ export function EarlyInterestModal({ project, onClose }: EarlyInterestModalProps
             </button>
 
             {referenceId ? (
-              <div className="py-6 text-center">
-                <CheckCircle2 className="mx-auto h-12 w-12 text-[#C8A96E]" />
-                <p className="mt-4 text-[11px] uppercase tracking-[0.26em] text-[#C8A96E]">
-                  Priority Registry Confirmed
-                </p>
-                <h3 className="mt-2 font-serif text-3xl text-[#F5F1E8]">{project.name}</h3>
-                <p className="mt-3 text-sm text-[#A5A5A5]">
-                  Your early registration reference is{' '}
-                  <span className="font-mono text-[#F5F1E8]">{referenceId}</span>. Our advisory
-                  director will share private concept dossiers ahead of public launch.
-                </p>
-                <button
-                  type="button"
-                  onClick={onClose}
-                  className="mt-8 bg-[#C8A96E] px-6 py-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#101216]"
-                >
-                  Done
-                </button>
-              </div>
+              <SubmissionConfirmation
+                compact
+                eyebrow="Priority Registry Confirmed"
+                title={`Thank You for Your Interest in ${project.name}`}
+                subtitle="We have received your pre-launch registration."
+                referenceId={referenceId}
+                advisoryNote="Our Private Client Advisory Director will share private concept dossiers and priority allocation schedules ahead of public launch."
+                onReset={onClose}
+                resetLabel="Close Window"
+              />
             ) : (
               <>
                 <p className="text-[10px] uppercase tracking-[0.26em] text-[#C8A96E]">

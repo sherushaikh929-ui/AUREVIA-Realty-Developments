@@ -44,10 +44,20 @@ async function isRestApiAvailable(forceRecheck = false): Promise<boolean> {
 
   if (!apiHealthPromise || forceRecheck || isStale) {
     apiHealthPromise = fetch(`${API_BASE}/health`, { method: 'GET' })
-      .then((res) => {
-        apiHealthyCache = res.ok;
+      .then(async (res) => {
+        const contentType = res.headers.get('content-type') || '';
+        if (!res.ok || !contentType.includes('application/json')) {
+          apiHealthyCache = false;
+          apiHealthCheckedAt = Date.now();
+          return false;
+        }
+        const data = (await res.json().catch(() => null)) as
+          | { status?: string; service?: string }
+          | null;
+        const valid = data?.status === 'ok' && data?.service === 'AUREVIA REST API';
+        apiHealthyCache = valid;
         apiHealthCheckedAt = Date.now();
-        return res.ok;
+        return valid;
       })
       .catch(() => {
         apiHealthyCache = false;
@@ -75,6 +85,13 @@ async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
   }
   const res = await fetch(`${API_BASE}${path}`, { ...init, headers });
   if (!res.ok) {
+    if (res.status === 405) {
+      apiHealthyCache = false;
+      apiHealthCheckedAt = Date.now();
+      throw new Error(
+        'API endpoint rejected POST (HTTP 405). Ensure the Express backend server is running rather than static-only hosting.',
+      );
+    }
     const errBody = await res.json().catch(() => ({}));
     throw new Error((errBody as { error?: string }).error || `API error ${res.status}`);
   }
@@ -337,10 +354,18 @@ export const dataService = {
     }
 
     if (await isRestApiAvailable(true)) {
-      return await apiFetch<{ referenceId: string; persistedTo?: string }>('/enquiries', {
-        method: 'POST',
-        body: JSON.stringify(payload),
-      });
+      try {
+        return await apiFetch<{ referenceId: string; persistedTo?: string }>('/enquiries', {
+          method: 'POST',
+          body: JSON.stringify(payload),
+        });
+      } catch (err) {
+        // Only fall back locally if the host rejected POST (405) as a static site;
+        // rethrow genuine 400 validation errors so the user can fix invalid inputs.
+        if (!(err instanceof Error && err.message.includes('HTTP 405'))) {
+          throw err;
+        }
+      }
     }
 
     const referenceId = `AUR-${Date.now().toString().slice(-6)}`;
@@ -389,10 +414,16 @@ export const dataService = {
     }
 
     if (await isRestApiAvailable(true)) {
-      return await apiFetch<{ referenceId: string; persistedTo?: string }>('/site-visits', {
-        method: 'POST',
-        body: JSON.stringify(payload),
-      });
+      try {
+        return await apiFetch<{ referenceId: string; persistedTo?: string }>('/site-visits', {
+          method: 'POST',
+          body: JSON.stringify(payload),
+        });
+      } catch (err) {
+        if (!(err instanceof Error && err.message.includes('HTTP 405'))) {
+          throw err;
+        }
+      }
     }
 
     const referenceId = `SV-${Date.now().toString().slice(-5)}`;
@@ -416,10 +447,16 @@ export const dataService = {
     coverNote?: string;
   }): Promise<{ referenceId: string }> {
     if (await isRestApiAvailable(true)) {
-      return await apiFetch<{ referenceId: string }>('/careers', {
-        method: 'POST',
-        body: JSON.stringify(payload),
-      });
+      try {
+        return await apiFetch<{ referenceId: string }>('/careers', {
+          method: 'POST',
+          body: JSON.stringify(payload),
+        });
+      } catch (err) {
+        if (!(err instanceof Error && err.message.includes('HTTP 405'))) {
+          throw err;
+        }
+      }
     }
     return { referenceId: `CAR-${Date.now().toString().slice(-5)}` };
   },

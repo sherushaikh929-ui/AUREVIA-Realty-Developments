@@ -1,8 +1,9 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { PageShell, RevealBlock, SectionEyebrow } from '../components/motion/MotionPrimitives';
 import { SEOHead } from '../components/common/SEOHead';
+import { SubmissionConfirmation } from '../components/common/SubmissionConfirmation';
 import { dataService } from '../services/dataService';
 import { isValidEmail, isValidIndianMobile, normalizeIndianMobile } from '../utils/formatters';
 import { trackEvent } from '../utils/analytics';
@@ -149,14 +150,23 @@ export function ContactPage() {
             <div className="lg:col-span-6">
               <div className="border border-[#C8A96E]/30 bg-[#101216] p-8 sm:p-10">
                 {referenceId ? (
-                  <div className="py-10 text-center">
-                    <CheckCircle2 className="mx-auto h-12 w-12 text-[#C8A96E]" />
-                    <h3 className="mt-4 font-serif text-3xl text-[#F5F1E8]">Message Received</h3>
-                    <p className="mt-2 text-sm text-[#A5A5A5]">
-                      Reference <span className="font-mono text-[#F5F1E8]">{referenceId}</span> has
-                      been logged in our CRM. An advisor will respond shortly.
-                    </p>
-                  </div>
+                  <SubmissionConfirmation
+                    compact
+                    eyebrow="Advisory Callback Logged"
+                    title="We Have Received Your Message"
+                    subtitle={`Thank you for reaching out, ${name}. Your inquiry for our ${city} gallery has been received.`}
+                    referenceId={referenceId}
+                    advisoryNote="An AUREVIA Private Client Advisor will review your message and contact you shortly to arrange your requested briefing."
+                    details={[
+                      { label: 'Gallery Preference', value: city },
+                      { label: 'Contact', value: `${normalizeIndianMobile(mobile)}` },
+                    ]}
+                    onReset={() => {
+                      setReferenceId(null);
+                      setNotes('');
+                    }}
+                    resetLabel="Send Another Message"
+                  />
                 ) : (
                   <>
                     <p className="text-[10px] uppercase tracking-[0.24em] text-[#C8A96E]">

@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ShieldCheck } from 'lucide-react';
 import { dataService } from '../services/dataService';
 import type { Project } from '../types';
 import { PageShell, RevealBlock, SectionEyebrow } from '../components/motion/MotionPrimitives';
 import { EASE_LUXURY } from '../components/motion/constants';
 import { SEOHead } from '../components/common/SEOHead';
+import { SubmissionConfirmation } from '../components/common/SubmissionConfirmation';
 import { isValidEmail, isValidIndianMobile, normalizeIndianMobile } from '../utils/formatters';
 import { trackEvent } from '../utils/analytics';
 
@@ -55,6 +56,7 @@ export function EnquirePage() {
   const [purchasePurpose, setPurchasePurpose] = useState('Self-Use Primary Residence');
   const [purchaseTimeline, setPurchaseTimeline] = useState('3–6 Months');
   const [financingPreference, setFinancingPreference] = useState('Self-Funded + Home Loan');
+  const [additionalNotes, setAdditionalNotes] = useState('');
 
   // Step 4: Consent
   const [privacyConsent, setPrivacyConsent] = useState(false);
@@ -137,11 +139,13 @@ export function EnquirePage() {
         purchasePurpose,
         purchaseTimeline,
         financingPreference,
+        message: additionalNotes.trim() || undefined,
         privacyConsent: true,
         source: 'Multi-Step Enquiry Portal',
       });
       trackEvent('lead_submit', 'Conversion', selectedProject?.name || 'Portfolio');
       setReferenceId(res.referenceId);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
       setError(
         err instanceof Error
@@ -177,40 +181,27 @@ export function EnquirePage() {
       <section className="bg-[#14171D] py-16 lg:py-24">
         <div className="mx-auto max-w-[980px] px-5 sm:px-8">
           {referenceId ? (
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: EASE_LUXURY }}
-              className="border border-[#C8A96E]/40 bg-[#101216] p-10 text-center sm:p-14"
-            >
-              <CheckCircle2 className="mx-auto h-14 w-14 text-[#C8A96E]" />
-              <p className="mt-5 text-[11px] uppercase tracking-[0.26em] text-[#C8A96E]">
-                Enquiry Confirmed
-              </p>
-              <h2 className="mt-2 font-serif text-4xl text-[#F5F1E8]">
-                Thank You, {fullName}
-              </h2>
-              <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-[#A5A5A5]">
-                Your confidential dossier reference is{' '}
-                <span className="font-mono text-[#F5F1E8]">{referenceId}</span> for{' '}
-                <span className="text-[#F5F1E8]">{selectedProject?.name || 'AUREVIA'}</span>. A
-                Senior Private Client Advisor will connect with you shortly.
-              </p>
-              <div className="mt-8 flex flex-wrap justify-center gap-4">
-                <Link
-                  to="/projects"
-                  className="bg-[#C8A96E] px-6 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#101216]"
-                >
-                  Explore More Projects
-                </Link>
-                <Link
-                  to="/tools"
-                  className="border border-[#F5F1E8]/25 px-6 py-3 text-xs uppercase tracking-[0.2em] text-[#F5F1E8] hover:border-[#C8A96E]"
-                >
-                  Estimate EMI &amp; Stamp Duty
-                </Link>
-              </div>
-            </motion.div>
+            <SubmissionConfirmation
+              eyebrow="Private Client Advisory • Enquiry Received"
+              title={`Thank You for Your Interest, ${fullName}`}
+              subtitle={`We have received your confidential enquiry for ${selectedProject?.name || 'AUREVIA Realty & Developments'}.`}
+              referenceId={referenceId}
+              advisoryNote="Your residence preferences and contact dossier have been assigned to a Senior Private Client Advisor, who will reach out within 2 business hours with tailored floor plates, indicative availability, and private viewing options."
+              details={[
+                { label: 'Client Name', value: fullName },
+                { label: 'Development', value: `${selectedProject?.name || 'Portfolio Advisory'} (${preferredLocation})` },
+                { label: 'Preferred Suite', value: `${configuration} • ${budgetRange}` },
+                { label: 'Contact', value: `${normalizeIndianMobile(mobile)} • ${email}` },
+              ]}
+              primaryCta={{ label: 'Explore More Projects', to: '/projects' }}
+              secondaryCta={{ label: 'Estimate EMI & Stamp Duty', to: '/tools' }}
+              onReset={() => {
+                setReferenceId(null);
+                setStep(1);
+                setAdditionalNotes('');
+              }}
+              resetLabel="Submit Another Enquiry"
+            />
           ) : (
             <div className="border border-[#F5F1E8]/12 bg-[#101216] p-6 sm:p-10">
               {/* Step Progress Bar */}
@@ -556,6 +547,19 @@ export function EnquirePage() {
                           <option>Bank Home Loan Preferred</option>
                           <option>NRI / Institutional Structuring</option>
                         </select>
+                      </div>
+
+                      <div className="sm:col-span-2">
+                        <label className="block text-[11px] uppercase tracking-[0.16em] text-[#A5A5A5]">
+                          Specific Requirements or Message (Optional)
+                        </label>
+                        <textarea
+                          rows={3}
+                          value={additionalNotes}
+                          onChange={(e) => setAdditionalNotes(e.target.value)}
+                          placeholder="e.g. Higher floor preference, private lounge visit timing, or financing questions"
+                          className="mt-1.5 w-full border border-[#F5F1E8]/15 bg-[#191D24] px-4 py-3 text-sm text-[#F5F1E8] focus:border-[#C8A96E] focus:outline-none"
+                        />
                       </div>
                     </div>
                   </motion.div>
