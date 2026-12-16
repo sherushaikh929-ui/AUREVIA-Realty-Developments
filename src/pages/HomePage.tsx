@@ -23,6 +23,7 @@ import {
   RevealImage,
   SectionEyebrow,
 } from '../components/motion/MotionPrimitives';
+import { HeroArchitecturalAura } from '../components/motion/LuxuryAmbientBackground';
 import { EASE_LUXURY } from '../components/motion/constants';
 import { ProjectCard } from '../components/projects/ProjectCard';
 import { EarlyInterestModal } from '../components/projects/EarlyInterestModal';
@@ -113,6 +114,7 @@ export function HomePage() {
         {/* Atmospheric Dark Scrims */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#101216]/92 via-[#101216]/65 to-[#101216]/40" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#101216] via-transparent to-[#101216]/50" />
+        <HeroArchitecturalAura />
 
         <div className="relative z-10 mx-auto w-full max-w-[1380px] px-5 py-20 sm:px-8 lg:px-12">
           <div className="max-w-4xl">

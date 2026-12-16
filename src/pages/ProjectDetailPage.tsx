@@ -52,6 +52,7 @@ export function ProjectDetailPage() {
   const [guests, setGuests] = useState(2);
   const [visitNotes, setVisitNotes] = useState('');
   const [visitError, setVisitError] = useState('');
+  const [visitSubmitting, setVisitSubmitting] = useState(false);
   const [visitRef, setVisitRef] = useState<string | null>(null);
 
   useEffect(() => {
@@ -84,19 +85,30 @@ export function ProjectDetailPage() {
       return setVisitError('Please enter a valid email address.');
     }
     setVisitError('');
-    const res = await dataService.submitSiteVisit({
-      projectId: project.id,
-      projectName: project.name,
-      visitorName: visitorName.trim(),
-      mobile: normalizeIndianMobile(visitorMobile),
-      email: visitorEmail.trim(),
-      preferredDate: visitDate,
-      preferredSlot: visitSlot,
-      guests,
-      notes: visitNotes,
-    });
-    trackEvent('site_visit_booked', 'Conversion', project.name);
-    setVisitRef(res.referenceId);
+    setVisitSubmitting(true);
+    try {
+      const res = await dataService.submitSiteVisit({
+        projectId: project.id,
+        projectName: project.name,
+        visitorName: visitorName.trim(),
+        mobile: normalizeIndianMobile(visitorMobile),
+        email: visitorEmail.trim(),
+        preferredDate: visitDate,
+        preferredSlot: visitSlot,
+        guests,
+        notes: visitNotes,
+      });
+      trackEvent('site_visit_booked', 'Conversion', project.name);
+      setVisitRef(res.referenceId);
+    } catch (err) {
+      setVisitError(
+        err instanceof Error
+          ? err.message
+          : 'Could not submit your site visit request. Please try again.',
+      );
+    } finally {
+      setVisitSubmitting(false);
+    }
   };
 
   if (loading) {
@@ -801,9 +813,10 @@ export function ProjectDetailPage() {
 
                   <button
                     type="submit"
-                    className="w-full bg-[#C8A96E] py-3.5 text-xs font-semibold uppercase tracking-[0.22em] text-[#101216] hover:bg-[#DEC493]"
+                    disabled={visitSubmitting}
+                    className="w-full bg-[#C8A96E] py-3.5 text-xs font-semibold uppercase tracking-[0.22em] text-[#101216] hover:bg-[#DEC493] disabled:opacity-50"
                   >
-                    Confirm Site Visit Request
+                    {visitSubmitting ? 'Submitting Request...' : 'Confirm Site Visit Request'}
                   </button>
                 </form>
               )}

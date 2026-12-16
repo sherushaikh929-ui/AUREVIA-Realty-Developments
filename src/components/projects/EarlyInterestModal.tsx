@@ -67,6 +67,12 @@ export function EarlyInterestModal({ project, onClose }: EarlyInterestModalProps
       });
       trackEvent('early_interest_register', 'Lead Generation', project.name);
       setReferenceId(res.referenceId);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'Unable to register interest right now. Please try again.',
+      );
     } finally {
       setSubmitting(false);
     }

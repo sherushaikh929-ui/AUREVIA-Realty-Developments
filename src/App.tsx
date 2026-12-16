@@ -4,6 +4,7 @@ import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { AureviaLoadingCurtain } from './components/motion/MotionPrimitives';
+import { LuxuryAmbientBackground } from './components/motion/LuxuryAmbientBackground';
 import { WhatsAppConcierge } from './components/common/WhatsAppConcierge';
 import { HomePage } from './pages/HomePage';
 import { trackPageView } from './utils/analytics';
@@ -107,9 +108,10 @@ export default function App() {
       <BrowserRouter>
         <ScrollToTop />
         <AureviaLoadingCurtain />
-        <div className="flex min-h-screen flex-col bg-[#101216] text-[#F5F1E8]">
+        <div className="relative flex min-h-screen flex-col bg-[#101216] text-[#F5F1E8]">
+          <LuxuryAmbientBackground />
           <Navbar />
-          <main className="flex-1">
+          <main className="relative z-[1] flex-1">
             <AnimatedRoutes />
           </main>
           <Footer />

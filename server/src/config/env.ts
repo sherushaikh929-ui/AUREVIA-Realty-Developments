@@ -25,4 +25,5 @@ export const env = {
   sqlitePath:
     process.env.SQLITE_PATH || path.join(serverRoot, 'data', 'aurevia.sqlite'),
   uploadsDir: process.env.UPLOADS_DIR || path.join(serverRoot, 'uploads'),
+  notifyWebhookUrl: (process.env.ADMIN_NOTIFY_WEBHOOK_URL || '').trim(),
 };

@@ -142,6 +142,12 @@ export function EnquirePage() {
       });
       trackEvent('lead_submit', 'Conversion', selectedProject?.name || 'Portfolio');
       setReferenceId(res.referenceId);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'Unable to submit your enquiry right now. Please try again.',
+      );
     } finally {
       setSubmitting(false);
     }

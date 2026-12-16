@@ -431,6 +431,30 @@ adminRouter.put('/statistics', validateBody(statsArraySchema), async (req, res) 
   }
 });
 
+// --- CAREER APPLICATIONS ---
+adminRouter.get('/careers', async (_req, res) => {
+  try {
+    const db = getDb();
+    const rows = await db.query<Record<string, unknown>>(
+      'SELECT * FROM career_applications ORDER BY created_at DESC',
+    );
+    res.json(
+      rows.map((c) => ({
+        id: String(c.id),
+        roleTitle: String(c.role_title),
+        fullName: String(c.full_name),
+        email: String(c.email),
+        portfolioUrl: c.portfolio_url ? String(c.portfolio_url) : undefined,
+        coverNote: c.cover_note ? String(c.cover_note) : undefined,
+        createdAt: String(c.created_at),
+      })),
+    );
+  } catch (err) {
+    console.error('[GET /admin/careers]', err);
+    res.status(500).json({ error: 'Failed to load career applications.' });
+  }
+});
+
 // --- MEDIA UPLOAD ---
 adminRouter.post('/upload', upload.single('file'), (req, res) => {
   if (!req.file) {

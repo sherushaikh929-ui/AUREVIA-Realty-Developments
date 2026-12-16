@@ -33,19 +33,25 @@ const KEYS = {
 const API_BASE = ((import.meta.env.VITE_API_URL as string | undefined) || '/api').replace(/\/$/, '');
 
 let apiHealthyCache: boolean | null = null;
+let apiHealthCheckedAt = 0;
 let apiHealthPromise: Promise<boolean> | null = null;
 
-async function isRestApiAvailable(): Promise<boolean> {
+async function isRestApiAvailable(forceRecheck = false): Promise<boolean> {
   if (isSupabaseConfigured) return false;
-  if (apiHealthyCache !== null) return apiHealthyCache;
-  if (!apiHealthPromise) {
+  const isStale = Date.now() - apiHealthCheckedAt > 8000;
+  if (!forceRecheck && apiHealthyCache === true) return true;
+  if (!forceRecheck && apiHealthyCache === false && !isStale) return false;
+
+  if (!apiHealthPromise || forceRecheck || isStale) {
     apiHealthPromise = fetch(`${API_BASE}/health`, { method: 'GET' })
       .then((res) => {
         apiHealthyCache = res.ok;
+        apiHealthCheckedAt = Date.now();
         return res.ok;
       })
       .catch(() => {
         apiHealthyCache = false;
+        apiHealthCheckedAt = Date.now();
         return false;
       });
   }
@@ -299,8 +305,10 @@ export const dataService = {
 
   // --- PUBLIC WRITE-ONLY SUBMISSIONS ---
   async submitEnquiry(
-    payload: Omit<Enquiry, 'id' | 'status' | 'createdAt' | 'updatedAt' | 'activities'>,
-  ): Promise<{ referenceId: string }> {
+    payload: Omit<Enquiry, 'id' | 'status' | 'createdAt' | 'updatedAt' | 'activities'> & {
+      message?: string;
+    },
+  ): Promise<{ referenceId: string; persistedTo?: string }> {
     if (supabase) {
       const referenceId = `AUR-${Date.now().toString().slice(-6)}`;
       const { error } = await supabase.from('enquiries').insert({
@@ -325,11 +333,11 @@ export const dataService = {
         privacy_consent: payload.privacyConsent,
         source: payload.source,
       });
-      if (!error) return { referenceId };
+      if (!error) return { referenceId, persistedTo: 'supabase' };
     }
 
-    if (await isRestApiAvailable()) {
-      return await apiFetch<{ referenceId: string }>('/enquiries', {
+    if (await isRestApiAvailable(true)) {
+      return await apiFetch<{ referenceId: string; persistedTo?: string }>('/enquiries', {
         method: 'POST',
         body: JSON.stringify(payload),
       });
@@ -348,20 +356,22 @@ export const dataService = {
         {
           id: `act-${Date.now()}`,
           enquiryId: referenceId,
-          authorName: 'System',
+          authorName: 'Customer',
           activityType: 'Note',
-          note: `Enquiry captured via ${payload.source}.`,
+          note: payload.message?.trim()
+            ? `Customer Message (${payload.source}): ${payload.message.trim()}`
+            : `Enquiry captured via ${payload.source}.`,
           createdAt: now,
         },
       ],
     };
     writeLocal(KEYS.enquiries, [created, ...existing]);
-    return { referenceId };
+    return { referenceId, persistedTo: 'local-demo' };
   },
 
   async submitSiteVisit(
     payload: Omit<SiteVisit, 'id' | 'status' | 'createdAt'>,
-  ): Promise<{ referenceId: string }> {
+  ): Promise<{ referenceId: string; persistedTo?: string }> {
     if (supabase) {
       const referenceId = `SV-${Date.now().toString().slice(-5)}`;
       const { error } = await supabase.from('site_visits').insert({
@@ -375,11 +385,11 @@ export const dataService = {
         guests: payload.guests,
         notes: payload.notes,
       });
-      if (!error) return { referenceId };
+      if (!error) return { referenceId, persistedTo: 'supabase' };
     }
 
-    if (await isRestApiAvailable()) {
-      return await apiFetch<{ referenceId: string }>('/site-visits', {
+    if (await isRestApiAvailable(true)) {
+      return await apiFetch<{ referenceId: string; persistedTo?: string }>('/site-visits', {
         method: 'POST',
         body: JSON.stringify(payload),
       });
@@ -395,7 +405,23 @@ export const dataService = {
       createdAt: now,
     };
     writeLocal(KEYS.siteVisits, [created, ...existing]);
-    return { referenceId };
+    return { referenceId, persistedTo: 'local-demo' };
+  },
+
+  async submitCareerApplication(payload: {
+    roleTitle: string;
+    fullName: string;
+    email: string;
+    portfolioUrl?: string;
+    coverNote?: string;
+  }): Promise<{ referenceId: string }> {
+    if (await isRestApiAvailable(true)) {
+      return await apiFetch<{ referenceId: string }>('/careers', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      });
+    }
+    return { referenceId: `CAR-${Date.now().toString().slice(-5)}` };
   },
 
   // --- ADMIN AUTHENTICATION ---

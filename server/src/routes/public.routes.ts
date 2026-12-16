@@ -1,12 +1,27 @@
 import { Router } from 'express';
+import { env } from '../config/env.js';
 import { getDb } from '../db/database.js';
 import { listProjects } from '../db/repository.js';
 import {
+  careerSchema,
   enquirySchema,
   rateLimitPublic,
   siteVisitSchema,
   validateBody,
 } from '../middleware/validate.js';
+
+async function notifyAdminWebhook(eventType: string, payload: Record<string, unknown>) {
+  if (!env.notifyWebhookUrl) return;
+  try {
+    await fetch(env.notifyWebhookUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ eventType, timestamp: new Date().toISOString(), ...payload }),
+    });
+  } catch (err) {
+    console.warn('[notifyWebhook] Failed:', err instanceof Error ? err.message : err);
+  }
+}
 
 export const publicRouter = Router();
 
@@ -154,13 +169,28 @@ publicRouter.post(
         ],
       );
 
+      const noteText =
+        body.message && body.message.trim()
+          ? `Customer Message (${body.source}): ${body.message.trim()}`
+          : `Enquiry captured via ${body.source}.`;
+
       await db.execute(
         `INSERT INTO lead_activities (id, enquiry_id, author_name, activity_type, note, created_at)
-         VALUES ($1, $2, 'System', 'Note', $3, $4)`,
-        [`act-${Date.now()}`, referenceId, `Enquiry captured via ${body.source}.`, now],
+         VALUES ($1, $2, 'Customer', 'Note', $3, $4)`,
+        [`act-${Date.now()}`, referenceId, noteText, now],
       );
 
-      res.status(201).json({ referenceId });
+      void notifyAdminWebhook('new_enquiry', {
+        referenceId,
+        fullName: body.fullName,
+        mobile: body.mobile,
+        email: body.email,
+        project: body.interestedProjectName,
+        source: body.source,
+        message: body.message || body.purchasePurpose,
+      });
+
+      res.status(201).json({ referenceId, persistedTo: db.mode });
     } catch (err) {
       console.error('[POST /enquiries]', err);
       res.status(500).json({ error: 'Failed to submit enquiry.' });
@@ -199,10 +229,43 @@ publicRouter.post(
         ],
       );
 
-      res.status(201).json({ referenceId });
+      res.status(201).json({ referenceId, persistedTo: db.mode });
     } catch (err) {
       console.error('[POST /site-visits]', err);
       res.status(500).json({ error: 'Failed to book site visit.' });
+    }
+  },
+);
+
+publicRouter.post(
+  '/careers',
+  rateLimitPublic(20, 60_000),
+  validateBody(careerSchema),
+  async (req, res) => {
+    try {
+      const db = getDb();
+      const body = req.body;
+      const referenceId = `CAR-${Date.now().toString().slice(-5)}`;
+      const now = new Date().toISOString();
+
+      await db.execute(
+        `INSERT INTO career_applications (id, role_title, full_name, email, portfolio_url, cover_note, created_at)
+         VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+        [
+          referenceId,
+          body.roleTitle,
+          body.fullName,
+          body.email,
+          body.portfolioUrl ?? null,
+          body.coverNote ?? null,
+          now,
+        ],
+      );
+
+      res.status(201).json({ referenceId, persistedTo: db.mode });
+    } catch (err) {
+      console.error('[POST /careers]', err);
+      res.status(500).json({ error: 'Failed to submit application.' });
     }
   },
 );

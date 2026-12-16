@@ -39,6 +39,7 @@ export function ContactPage() {
   const [notes, setNotes] = useState('');
   const [consent, setConsent] = useState(false);
   const [honeypot, setHoneypot] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [referenceId, setReferenceId] = useState<string | null>(null);
 
@@ -51,23 +52,36 @@ export function ContactPage() {
     if (!consent) return setError('Please accept the privacy consent checkbox.');
 
     setError('');
-    const res = await dataService.submitEnquiry({
-      fullName: name.trim(),
-      mobile: normalizeIndianMobile(mobile),
-      email: email.trim(),
-      currentCity: city,
-      interestedProjectName: 'General Corporate Desk',
-      preferredLocation: city,
-      configuration: 'Private Consultation',
-      budgetRange: 'Advisory Discussion',
-      purchasePurpose: notes || 'General Inquiry',
-      purchaseTimeline: 'To be discussed',
-      financingPreference: 'To be discussed',
-      privacyConsent: true,
-      source: 'Contact Us Page',
-    });
-    trackEvent('contact_form_submit', 'Lead Generation', city);
-    setReferenceId(res.referenceId);
+    setSubmitting(true);
+    try {
+      const trimmedNotes = notes.trim();
+      const res = await dataService.submitEnquiry({
+        fullName: name.trim(),
+        mobile: normalizeIndianMobile(mobile),
+        email: email.trim(),
+        currentCity: city,
+        interestedProjectName: 'General Corporate Desk',
+        preferredLocation: city,
+        configuration: 'Private Consultation',
+        budgetRange: 'Advisory Discussion',
+        purchasePurpose: trimmedNotes ? trimmedNotes.slice(0, 120) : 'General Inquiry',
+        purchaseTimeline: 'To be discussed',
+        financingPreference: 'To be discussed',
+        message: trimmedNotes || undefined,
+        privacyConsent: true,
+        source: 'Contact Us Page',
+      });
+      trackEvent('contact_form_submit', 'Lead Generation', city);
+      setReferenceId(res.referenceId);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'Unable to send your message right now. Please try again.',
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -246,9 +260,10 @@ export function ContactPage() {
 
                       <button
                         type="submit"
-                        className="w-full bg-[#C8A96E] py-3.5 text-xs font-semibold uppercase tracking-[0.22em] text-[#101216] hover:bg-[#DEC493]"
+                        disabled={submitting}
+                        className="w-full bg-[#C8A96E] py-3.5 text-xs font-semibold uppercase tracking-[0.22em] text-[#101216] hover:bg-[#DEC493] disabled:opacity-50"
                       >
-                        Send Message
+                        {submitting ? 'Sending Message...' : 'Send Message'}
                       </button>
                     </form>
                   </>

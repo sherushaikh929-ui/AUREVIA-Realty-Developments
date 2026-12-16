@@ -190,6 +190,16 @@ export async function runMigrations(db: DbClient): Promise<void> {
       suffix TEXT NOT NULL DEFAULT '',
       sort_order INTEGER NOT NULL DEFAULT 0
     );
+
+    CREATE TABLE IF NOT EXISTS career_applications (
+      id TEXT PRIMARY KEY,
+      role_title TEXT NOT NULL,
+      full_name TEXT NOT NULL,
+      email TEXT NOT NULL,
+      portfolio_url TEXT,
+      cover_note TEXT,
+      created_at ${tsCol}
+    );
   `;
 
   await db.execRaw(ddl);

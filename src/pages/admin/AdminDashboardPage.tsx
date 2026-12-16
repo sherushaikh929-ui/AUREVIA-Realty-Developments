@@ -9,6 +9,7 @@ import {
   ExternalLink,
   LogOut,
   Plus,
+  RefreshCw,
   Search,
   Sliders,
   Upload,
@@ -521,6 +522,23 @@ export function AdminDashboardPage() {
                 </select>
               </div>
 
+              <button
+                type="button"
+                onClick={async () => {
+                  const [freshLeads, freshVisits] = await Promise.all([
+                    dataService.getEnquiries(),
+                    dataService.getSiteVisits(),
+                  ]);
+                  setEnquiries(freshLeads);
+                  setSiteVisits(freshVisits);
+                  setSaveNotice('Inbox refreshed.');
+                  setTimeout(() => setSaveNotice(''), 2500);
+                }}
+                className="inline-flex items-center gap-2 border border-[#F5F1E8]/20 px-3.5 py-2 text-xs uppercase tracking-[0.16em] text-[#F5F1E8] hover:border-[#C8A96E]"
+              >
+                <RefreshCw className="h-3.5 w-3.5" />
+                <span>Refresh</span>
+              </button>
               <button
                 type="button"
                 onClick={() => dataService.exportEnquiriesCSV(filteredLeads, reps)}

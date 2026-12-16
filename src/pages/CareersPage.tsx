@@ -8,6 +8,7 @@ import {
 } from '../components/motion/MotionPrimitives';
 import { EASE_LUXURY } from '../components/motion/constants';
 import { SEOHead } from '../components/common/SEOHead';
+import { dataService } from '../services/dataService';
 import { isValidEmail } from '../utils/formatters';
 
 interface RoleOpening {
@@ -64,17 +65,33 @@ export function CareersPage() {
   const [email, setEmail] = useState('');
   const [portfolioUrl, setPortfolioUrl] = useState('');
   const [note, setNote] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
 
-  const handleApply = (e: FormEvent) => {
+  const handleApply = async (e: FormEvent) => {
     e.preventDefault();
+    if (!selectedRole) return;
     if (!name.trim() || !isValidEmail(email)) {
       setError('Please provide your full name and a valid email address.');
       return;
     }
     setError('');
-    setSubmitted(true);
+    setSubmitting(true);
+    try {
+      await dataService.submitCareerApplication({
+        roleTitle: selectedRole.title,
+        fullName: name.trim(),
+        email: email.trim(),
+        portfolioUrl: portfolioUrl.trim() || undefined,
+        coverNote: note.trim() || undefined,
+      });
+      setSubmitted(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Unable to submit application.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -238,9 +255,10 @@ export function CareersPage() {
                     {error && <p className="text-xs text-rose-400">{error}</p>}
                     <button
                       type="submit"
-                      className="w-full bg-[#C8A96E] py-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#101216]"
+                      disabled={submitting}
+                      className="w-full bg-[#C8A96E] py-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#101216] disabled:opacity-50"
                     >
-                      Submit Application
+                      {submitting ? 'Submitting...' : 'Submit Application'}
                     </button>
                   </form>
                 </>
