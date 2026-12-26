@@ -251,6 +251,22 @@ CREATE POLICY "Staff manage testimonials" ON public.testimonials FOR ALL USING (
 CREATE POLICY "Staff manage site visits" ON public.site_visits FOR ALL USING (public.is_staff());
 CREATE POLICY "Staff manage statistics" ON public.site_statistics FOR ALL USING (public.is_staff());
 
+-- Schema, table, sequence & helper grants (enforced alongside RLS policies above)
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT SELECT ON
+  public.projects,
+  public.project_configurations,
+  public.project_amenities,
+  public.project_images,
+  public.construction_updates,
+  public.testimonials,
+  public.site_statistics
+TO anon, authenticated;
+GRANT INSERT ON public.enquiries, public.site_visits TO anon;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO authenticated;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.is_staff() TO anon, authenticated;
+
 -- Storage Buckets (run in Supabase SQL editor)
 INSERT INTO storage.buckets (id, name, public)
 VALUES ('project-media', 'project-media', TRUE),

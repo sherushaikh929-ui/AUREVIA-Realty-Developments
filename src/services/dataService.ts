@@ -31,6 +31,11 @@ const KEYS = {
 };
 
 const API_BASE = ((import.meta.env.VITE_API_URL as string | undefined) || '/api').replace(/\/$/, '');
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function toUuidOrNull(value?: string | null): string | null {
+  return value && UUID_RE.test(value) ? value : null;
+}
 
 let apiHealthyCache: boolean | null = null;
 let apiHealthCheckedAt = 0;
@@ -267,7 +272,7 @@ export const dataService = {
 
   async updateStatistics(stats: SiteStatistic[]): Promise<SiteStatistic[]> {
     if (supabase) {
-      await supabase.from('site_statistics').upsert(
+      const { error } = await supabase.from('site_statistics').upsert(
         stats.map((s) => ({
           id: s.id,
           label: s.label,
@@ -278,6 +283,8 @@ export const dataService = {
           sort_order: s.sortOrder,
         })),
       );
+      if (!error) return stats;
+      console.error('[AUREVIA Supabase] updateStatistics failed:', error.message);
     }
 
     if ((await isRestApiAvailable()) && getApiToken()) {
@@ -339,7 +346,7 @@ export const dataService = {
         employment_type: payload.employmentType,
         annual_income_range: payload.annualIncomeRange,
         company_name: payload.companyName,
-        interested_project_id: payload.interestedProjectId || null,
+        interested_project_id: toUuidOrNull(payload.interestedProjectId),
         interested_project_name: payload.interestedProjectName,
         preferred_location: payload.preferredLocation,
         configuration: payload.configuration,
@@ -351,6 +358,7 @@ export const dataService = {
         source: payload.source,
       });
       if (!error) return { referenceId, persistedTo: 'supabase' };
+      console.error('[AUREVIA Supabase] submitEnquiry failed:', error.message);
     }
 
     if (await isRestApiAvailable(true)) {
@@ -400,7 +408,7 @@ export const dataService = {
     if (supabase) {
       const referenceId = `SV-${Date.now().toString().slice(-5)}`;
       const { error } = await supabase.from('site_visits').insert({
-        project_id: payload.projectId || null,
+        project_id: toUuidOrNull(payload.projectId),
         project_name: payload.projectName,
         visitor_name: payload.visitorName,
         mobile: payload.mobile,
@@ -411,6 +419,7 @@ export const dataService = {
         notes: payload.notes,
       });
       if (!error) return { referenceId, persistedTo: 'supabase' };
+      console.error('[AUREVIA Supabase] submitSiteVisit failed:', error.message);
     }
 
     if (await isRestApiAvailable(true)) {
@@ -610,14 +619,16 @@ export const dataService = {
   ): Promise<Enquiry[]> {
     const now = new Date().toISOString();
     if (supabase) {
-      await supabase
+      const { error } = await supabase
         .from('enquiries')
         .update({
           ...(patch.status ? { status: patch.status } : {}),
-          ...(patch.assignedRepId !== undefined ? { assigned_rep_id: patch.assignedRepId || null } : {}),
+          ...(patch.assignedRepId !== undefined ? { assigned_rep_id: toUuidOrNull(patch.assignedRepId) } : {}),
           updated_at: now,
         })
         .eq('id', id);
+      if (!error) return await this.getEnquiries();
+      console.error('[AUREVIA Supabase] updateEnquiry failed:', error.message);
     }
 
     if ((await isRestApiAvailable()) && getApiToken()) {
@@ -650,12 +661,14 @@ export const dataService = {
     };
 
     if (supabase) {
-      await supabase.from('lead_activities').insert({
+      const { error } = await supabase.from('lead_activities').insert({
         enquiry_id: enquiryId,
         author_name: activity.authorName,
         activity_type: activity.activityType,
         note: activity.note,
       });
+      if (!error) return await this.getEnquiries();
+      console.error('[AUREVIA Supabase] addLeadActivity failed:', error.message);
     }
 
     if ((await isRestApiAvailable()) && getApiToken()) {
@@ -731,7 +744,9 @@ export const dataService = {
 
   async updateSiteVisitStatus(id: string, status: SiteVisit['status']): Promise<SiteVisit[]> {
     if (supabase) {
-      await supabase.from('site_visits').update({ status }).eq('id', id);
+      const { error } = await supabase.from('site_visits').update({ status }).eq('id', id);
+      if (!error) return await this.getSiteVisits();
+      console.error('[AUREVIA Supabase] updateSiteVisitStatus failed:', error.message);
     }
 
     if ((await isRestApiAvailable()) && getApiToken()) {
@@ -749,34 +764,40 @@ export const dataService = {
 
   async upsertProject(project: Project): Promise<Project[]> {
     if (supabase) {
-      await supabase.from('projects').upsert({
-        id: project.id,
-        slug: project.slug,
-        name: project.name,
-        subtitle: project.subtitle,
-        location: project.location,
-        city: project.city,
-        status: project.status,
-        property_type: project.propertyType,
-        tagline: project.tagline,
-        description: project.description,
-        completion_year: project.completionYear ?? null,
-        num_buildings: project.numBuildings,
-        num_units: project.numUnits,
-        construction_progress: project.constructionProgress,
-        current_stage: project.currentStage,
-        expected_possession: project.expectedPossession ?? null,
-        expected_launch: project.expectedLaunch ?? null,
-        starting_price_inr: project.startingPriceInr,
-        price_display: project.priceDisplay,
-        carpet_area_range: project.carpetAreaRange,
-        rera_number: project.reraNumber,
-        hero_image: project.heroImage,
-        featured: project.featured,
-        highlights: project.highlights,
-        nearby_landmarks: project.nearbyLandmarks,
-        floor_plans: project.floorPlans,
-      });
+      const projectUuid = toUuidOrNull(project.id);
+      const { error } = await supabase.from('projects').upsert(
+        {
+          ...(projectUuid ? { id: projectUuid } : {}),
+          slug: project.slug,
+          name: project.name,
+          subtitle: project.subtitle,
+          location: project.location,
+          city: project.city,
+          status: project.status,
+          property_type: project.propertyType,
+          tagline: project.tagline,
+          description: project.description,
+          completion_year: project.completionYear ?? null,
+          num_buildings: project.numBuildings,
+          num_units: project.numUnits,
+          construction_progress: project.constructionProgress,
+          current_stage: project.currentStage,
+          expected_possession: project.expectedPossession ?? null,
+          expected_launch: project.expectedLaunch ?? null,
+          starting_price_inr: project.startingPriceInr,
+          price_display: project.priceDisplay,
+          carpet_area_range: project.carpetAreaRange,
+          rera_number: project.reraNumber,
+          hero_image: project.heroImage,
+          featured: project.featured,
+          highlights: project.highlights,
+          nearby_landmarks: project.nearbyLandmarks,
+          floor_plans: project.floorPlans,
+        },
+        { onConflict: 'slug' },
+      );
+      if (!error) return await this.getProjects();
+      console.error('[AUREVIA Supabase] upsertProject failed:', error.message);
     }
 
     if ((await isRestApiAvailable()) && getApiToken()) {
@@ -800,9 +821,10 @@ export const dataService = {
     update: Omit<ConstructionUpdate, 'id'>,
   ): Promise<Project[]> {
     const newUpdate: ConstructionUpdate = { ...update, id: `cu-${Date.now()}` };
-    if (supabase) {
-      await supabase.from('construction_updates').insert({
-        project_id: projectId,
+    const projectUuid = toUuidOrNull(projectId);
+    if (supabase && projectUuid) {
+      const { error } = await supabase.from('construction_updates').insert({
+        project_id: projectUuid,
         milestone_title: update.milestoneTitle,
         update_date: update.updateDate,
         progress_percent: update.progressPercent,
@@ -812,7 +834,9 @@ export const dataService = {
       await supabase
         .from('projects')
         .update({ construction_progress: update.progressPercent, current_stage: update.milestoneTitle })
-        .eq('id', projectId);
+        .eq('id', projectUuid);
+      if (!error) return await this.getProjects();
+      console.error('[AUREVIA Supabase] addConstructionUpdate failed:', error.message);
     }
 
     if ((await isRestApiAvailable()) && getApiToken()) {
